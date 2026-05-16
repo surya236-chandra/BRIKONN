@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anantam Heights | BRICKONN Luxury Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{--red:#C8102E;--cream:#f4f4f4;--text:#111111;--muted:#666666;--border:#e0e0e0}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#fff;color:var(--text)}
+        .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:18px 60px;display:flex;justify-content:space-between;align-items:center}
+        .nav-back{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .2s}
+        .nav-back:hover{color:var(--red)}
+        .nav-logo{font-family:'Inter',sans-serif;font-size:22px;font-weight:900;letter-spacing:-1px;color:var(--text);text-decoration:none}
+        .hero{padding:80px 60px 60px;max-width:1200px;margin:0 auto}
+        .hero-eyebrow{font-size:13px;color:var(--red);letter-spacing:3px;text-transform:uppercase;font-style:italic;margin-bottom:18px;font-family:'Playfair Display',serif}
+        .hero h1{font-family:'Playfair Display',serif;font-size:68px;font-weight:400;line-height:1.05;margin-bottom:20px}
+        .hero-badge{display:inline-block;border:2px solid var(--red);border-radius:0;padding:10px 28px;font-size:13px;font-style:normal;font-family:'Inter',sans-serif;font-weight:700;letter-spacing:2px;color:var(--red);background:white;text-transform:uppercase;margin-bottom:40px}
+        .hero-stats{display:flex;gap:60px;border-top:1px solid var(--border);padding-top:30px}
+        .hero-stat h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500}
+        .hero-stat p{font-size:15px;font-weight:700}
+        .gallery{padding:0 60px 80px;max-width:1200px;margin:0 auto}
+        .gallery-main{border-radius:20px;overflow:hidden;position:relative}
+        .gallery-main img{width:100%;height:560px;object-fit:cover;display:block}
+        .gallery-nav{position:absolute;bottom:20px;right:24px;display:flex;gap:8px}
+        .gallery-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);backdrop-filter:blur(10px);color:white;font-size:13px;cursor:pointer;font-weight:600}
+        .gallery-nav button.active{background:rgba(255,255,255,.9);color:var(--text)}
+        .editorial{padding:80px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:80px}
+        .editorial h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;border-left:4px solid var(--red);padding-left:24px;line-height:1.2}
+        .editorial-body p{font-size:16px;line-height:1.9;color:#444;margin-bottom:20px;text-align:justify}
+        .amenities{padding:80px 60px;background:var(--cream)}
+        .amenities-inner{max-width:1200px;margin:0 auto}
+        .amenities h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;text-align:center;margin-bottom:60px}
+        .amenity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .amenity-card{background:white;border-radius:16px;padding:40px 30px;text-align:center;border:1px solid var(--border);transition:all .3s ease}
+        .amenity-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.06);border-color:var(--red)}
+        .amenity-check{width:52px;height:52px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:#8B6914;font-size:18px}
+        .amenity-check.active{background:var(--red);border-color:var(--red);color:white}
+        .amenity-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+        .location{padding:80px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr;gap:60px;align-items:start}
+        .map-container{border-radius:16px;overflow:hidden}
+        .map-container iframe{width:100%;height:480px;border:0;display:block}
+        .location-list h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;margin-bottom:30px}
+        .loc-item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;font-size:14px;color:#444}
+        .loc-item i{color:var(--red);width:16px;font-size:12px}
+        .siteplan{padding:80px 60px;background:var(--cream)}
+        .siteplan-inner{max-width:1200px;margin:0 auto}
+        .siteplan h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;margin-bottom:40px}
+        .siteplan img{width:100%;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.08)}
+        .cta{padding:100px 60px;text-align:center}
+        .cta h2{font-family:'Playfair Display',serif;font-size:52px;font-weight:400;margin-bottom:20px}
+        .cta p{font-size:17px;color:var(--muted);margin-bottom:40px}
+        .cta-btn{display:inline-block;background:var(--red);color:white;padding:18px 50px;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:600;transition:background .3s}
+        .cta-btn:hover{background:#a00020}
+        .cta-btn-outline{display:inline-block;border:1px solid var(--text);color:var(--text);padding:18px 50px;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:600;margin-left:16px;transition:all .3s}
+        .cta-btn-outline:hover{background:var(--text);color:white}
+        footer{background:var(--text);color:#666;text-align:center;padding:40px;font-size:13px}
+
+        /* Config Table */
+        .config{padding:80px 60px;max-width:1200px;margin:0 auto}
+        .config h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;margin-bottom:40px}
+        .config-table{width:100%;border-collapse:collapse}
+        .config-table th{background:var(--text);color:white;padding:18px 24px;text-align:left;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+        .config-table td{padding:18px 24px;border-bottom:1px solid var(--border);font-size:15px;color:#444}
+        .config-table tr:hover td{background:var(--cream)}
+    
+        /* === INFINITE HORIZONTAL SCROLL === */
+        .amenity-scroll-wrapper{overflow:hidden;position:relative;padding:20px 0;margin:0 -60px}
+        .amenity-scroll-wrapper::before,.amenity-scroll-wrapper::after{content:'';position:absolute;top:0;height:100%;width:140px;z-index:2;pointer-events:none}
+        .amenity-scroll-wrapper::before{left:0;background:linear-gradient(to right,var(--cream) 0%,transparent 100%)}
+        .amenity-scroll-wrapper::after{right:0;background:linear-gradient(to left,var(--cream) 0%,transparent 100%)}
+        .amenity-grid{display:flex !important;gap:20px !important;width:max-content !important;grid-template-columns:unset !important;animation:amenityScroll 32s linear infinite;padding:10px 60px}
+        .amenity-grid:hover{animation-play-state:paused}
+        .amenity-card{min-width:240px !important;flex-shrink:0 !important}
+        @keyframes amenityScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html#portfolio" class="nav-back"><i class="fa fa-arrow-left"></i> Back to Portfolio</a>
+        <a href="index.html" class="nav-logo">BRICKONN</a>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-eyebrow">High-Rise Vertical Living, Vrindavan Smart City</div>
+        <h1>Anantam Heights</h1>
+        <div class="hero-badge">3 & 4 BHK Smart Homes</div>
+        <div class="hero-stats">
+            <div class="hero-stat"><h4>Status</h4><p>New Launch</p></div>
+            <div class="hero-stat"><h4>RERA</h4><p>UPRERAPRJ2026/04</p></div>
+            <div class="hero-stat"><h4>Configuration</h4><p>3 BHK & 4 BHK</p></div>
+            <div class="hero-stat"><h4>Location</h4><p>Inside Anantam Township</p></div>
+        </div>
+    </div>
+
+    <div class="gallery">
+        <div class="gallery-main">
+            <img id="galleryImg" src="https://images.unsplash.com/photo-1545324418-f1d3c5b5a291?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Anantam Heights">
+            <div class="gallery-nav">
+                <button class="active" onclick="switchImg(0,this)">01</button>
+                <button onclick="switchImg(1,this)">02</button>
+                <button onclick="switchImg(2,this)">03</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="editorial">
+        <div><h2>A Glimpse of Grandeur</h2></div>
+        <div class="editorial-body">
+            <p>Rising above the 575-acre Anantam Smart City, these iconic towers redefine vertical luxury living in Vrindavan. Anantam Heights is not just an apartment â€” it is a vantage point from which you witness the divine Brij skyline, the spires of its ancient temples, and the golden horizon of the holiest city on Earth, all from the absolute comfort of a world-class smart home.</p>
+            <p>Each apartment is crafted with painstaking attention to detail, featuring Italian marble flooring, VRF air conditioning, and a smart home automation system that puts climate, lighting, and security under your complete control via a single touch. The buildings are constructed using advanced earthquake-resistant technology and reinforced concrete to provide maximum safety and peace of mind for your family.</p>
+            <p>The buildings feature high-speed intelligent elevators, a dedicated Sky Lounge with panoramic views, a rooftop Sky Garden, and a professional-grade fitness center. Being inside the secure perimeter of the Anantam Township, residents enjoy direct access to all township amenities including the central park, commercial zones, and spiritual wellness centers â€” delivering a complete smart-city lifestyle at elevation.</p>
+        </div>
+    </div>
+
+    <!-- Configuration Table -->
+    <div class="config">
+        <h2>Configuration & Pricing</h2>
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th>Unit Type</th>
+                    <th>Super Area</th>
+                    <th>Floor</th>
+                    <th>Price (Onwards)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>3 BHK Standard</td><td>1,650 â€“ 1,800 sq.ft.</td><td>4th â€“ 12th</td><td>On Request</td></tr>
+                <tr><td>3 BHK Premium</td><td>1,900 â€“ 2,100 sq.ft.</td><td>13th â€“ 20th</td><td>On Request</td></tr>
+                <tr><td>4 BHK Luxury</td><td>2,400 â€“ 2,800 sq.ft.</td><td>18th â€“ 24th</td><td>On Request</td></tr>
+                <tr><td>4 BHK Sky Villa</td><td>3,200+ sq.ft.</td><td>Top Floor</td><td>On Request</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="amenities">
+        <div class="amenities-inner">
+            <h2>The Luxury Suite</h2>
+            <div class="amenity-grid">
+                <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Sky Deck Observation</div></div>
+                <div class="amenity-card"><div class="amenity-check active"><i class="fa fa-check"></i></div><div class="amenity-label">Smart Home Automation</div></div>
+                <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Earthquake Resistant</div></div>
+                <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">VRF Air Conditioning</div></div>
+                <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Rooftop Sky Garden</div></div>
+                <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">High-Speed Elevators</div></div>
+                <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Italian Marble Flooring</div></div>
+                <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Professional Gym</div></div>
+                <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">5-Tier Security Grid</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="location">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.9!2d77.6497!3d27.5706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397371!2sAnantam+Heights+Vrindavan!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div class="location-list">
+            <h3>Location Advantage</h3>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 0 KM Govind Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 0 KM Chandrodaya Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 3 KM Prem Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 3 KM Iskcon Temple</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 6 KM Bankey Bihari Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 0 KM Keshav Madhav Hospital</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 5 KM GLA University</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 10 KM RD Medical College</div>
+        </div>
+    </div>
+
+    <div class="siteplan">
+        <div class="siteplan-inner">
+            <h2>Tower Site Plan</h2>
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Anantam Heights Site Plan">
+        </div>
+    </div>
+
+    <div class="cta">
+        <h2>Elevate Your Life Above Vrindavan</h2>
+        <p>Request floor plans, unit availability, and exclusive launch pricing.</p>
+        <a href="index.html#contact" class="cta-btn">Request Pricing</a>
+        <a href="https://wa.me/919899414811?text=I am interested in Anantam Heights. Please share details." class="cta-btn-outline" target="_blank"><i class="fab fa-whatsapp"></i> Whatsapp Us</a>
+    </div>
+
+    <footer><p>Â© 2026 BRICKONN Luxury Real Estate. All Rights Reserved.</p></footer>
+    <script>
+        const imgs=['https://images.unsplash.com/photo-1545324418-f1d3c5b5a291?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80','https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80','https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'];
+        function switchImg(idx,btn){document.getElementById('galleryImg').src=imgs[idx];document.querySelectorAll('.gallery-nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+    
+    // Infinite horizontal scroll for amenity section
+    const amenGrid = document.querySelector('.amenity-grid');
+    if (amenGrid) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'amenity-scroll-wrapper';
+        amenGrid.parentNode.insertBefore(wrapper, amenGrid);
+        wrapper.appendChild(amenGrid);
+        // Duplicate cards for seamless loop
+        amenGrid.innerHTML = amenGrid.innerHTML + amenGrid.innerHTML;
+    }
+    </script>
+</body>
+</html>
+
+

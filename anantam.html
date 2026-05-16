@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suncity Anantam | BRICKONN Luxury Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --red: #C8102E; --cream: #f4f4f4; --text: #111111; --muted: #666666; --border: #e0e0e0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fff; color: var(--text); }
+
+        /* NAV */
+        .nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 18px 60px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-back { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
+        .nav-back:hover { color: var(--red); }
+        .nav-logo { font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -1px; color: var(--text); text-decoration: none; }
+
+        /* HERO */
+        .hero { padding: 80px 60px 60px; max-width: 1200px; margin: 0 auto; }
+        .hero-eyebrow { font-size: 13px; color: var(--red); letter-spacing: 3px; text-transform: uppercase; font-style: italic; margin-bottom: 18px; font-family: 'Playfair Display', serif; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 68px; font-weight: 400; line-height: 1.05; margin-bottom: 20px; }
+        .hero-badge { display: inline-block; border: 2px solid var(--red); border-radius: 0; padding: 10px 28px; font-size: 13px; font-style: normal; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 2px; color: var(--red); background: white; margin-bottom: 40px; text-transform: uppercase; }
+        .hero-stats { display: flex; gap: 60px; border-top: 1px solid var(--border); padding-top: 30px; }
+        .hero-stat h4 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+        .hero-stat p { font-size: 15px; font-weight: 700; color: var(--text); }
+
+        /* GALLERY */
+        .gallery { padding: 0 60px 80px; max-width: 1200px; margin: 0 auto; }
+        .gallery-main { border-radius: 20px; overflow: hidden; position: relative; }
+        .gallery-main img { width: 100%; height: 560px; object-fit: cover; display: block; }
+        .gallery-nav { position: absolute; bottom: 20px; right: 24px; display: flex; gap: 8px; }
+        .gallery-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: white; font-size: 13px; cursor: pointer; font-weight: 600; }
+        .gallery-nav button.active { background: rgba(255,255,255,0.9); color: var(--text); }
+
+        /* EDITORIAL */
+        .editorial { padding: 80px 60px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 80px; }
+        .editorial h2 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; border-left: 4px solid var(--red); padding-left: 24px; line-height: 1.2; }
+        .editorial-body p { font-size: 16px; line-height: 1.9; color: #444; margin-bottom: 20px; text-align: justify; }
+
+        /* AMENITIES */
+        .amenities { padding: 80px 60px; background: var(--cream); }
+        .amenities-inner { max-width: 1200px; margin: 0 auto; }
+        .amenities h2 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; text-align: center; margin-bottom: 60px; }
+        .amenity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .amenity-card { background: white; border-radius: 16px; padding: 40px 30px; text-align: center; border: 1px solid var(--border); transition: all 0.3s ease; }
+        .amenity-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); border-color: var(--red); }
+        .amenity-check { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #8B6914; font-size: 18px; }
+        .amenity-check.active { background: var(--red); border-color: var(--red); color: white; }
+        .amenity-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--text); }
+
+        /* LOCATION */
+        .location { padding: 80px 60px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr; gap: 60px; align-items: start; }
+        .map-container { border-radius: 16px; overflow: hidden; }
+        .map-container iframe { width: 100%; height: 480px; border: 0; display: block; }
+        .location-list h3 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; margin-bottom: 30px; }
+        .loc-item { padding: 14px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; font-size: 14px; color: #444; }
+        .loc-item i { color: var(--red); width: 16px; font-size: 12px; }
+
+        /* SITE PLAN */
+        .siteplan { padding: 80px 60px; background: var(--cream); }
+        .siteplan-inner { max-width: 1200px; margin: 0 auto; }
+        .siteplan h2 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; margin-bottom: 40px; }
+        .siteplan img { width: 100%; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,0.08); }
+
+        /* CTA */
+        .cta { padding: 100px 60px; text-align: center; }
+        .cta h2 { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 400; margin-bottom: 20px; }
+        .cta p { font-size: 17px; color: var(--muted); margin-bottom: 40px; }
+        .cta-btn { display: inline-block; background: var(--red); color: white; padding: 18px 50px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-weight: 700; transition: background 0.3s; }
+        .cta-btn:hover { background: #a00020; }
+        .cta-btn-outline { display: inline-block; border: 1px solid var(--text); color: var(--text); padding: 18px 50px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-weight: 600; margin-left: 16px; transition: all 0.3s; }
+        .cta-btn-outline:hover { background: var(--text); color: white; }
+
+        /* FOOTER */
+        footer { background: var(--text); color: #666; text-align: center; padding: 40px; font-size: 13px; }
+    
+        /* === INFINITE HORIZONTAL SCROLL === */
+        .amenity-scroll-wrapper{overflow:hidden;position:relative;padding:20px 0;margin:0 -60px}
+        .amenity-scroll-wrapper::before,.amenity-scroll-wrapper::after{content:'';position:absolute;top:0;height:100%;width:140px;z-index:2;pointer-events:none}
+        .amenity-scroll-wrapper::before{left:0;background:linear-gradient(to right,var(--cream) 0%,transparent 100%)}
+        .amenity-scroll-wrapper::after{right:0;background:linear-gradient(to left,var(--cream) 0%,transparent 100%)}
+        .amenity-grid{display:flex !important;gap:20px !important;width:max-content !important;grid-template-columns:unset !important;animation:amenityScroll 32s linear infinite;padding:10px 60px}
+        .amenity-grid:hover{animation-play-state:paused}
+        .amenity-card{min-width:240px !important;flex-shrink:0 !important}
+        @keyframes amenityScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="index.html#portfolio" class="nav-back"><i class="fa fa-arrow-left"></i> Back to Portfolio</a>
+        <a href="index.html" class="nav-logo">BRICKONN</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-eyebrow">Vrindavan Smart City</div>
+        <h1>Suncity Anantam</h1>
+        <div class="hero-badge">Premium Residential Plots</div>
+        <div class="hero-stats">
+            <div class="hero-stat"><h4>Status</h4><p>Ready for Possession</p></div>
+            <div class="hero-stat"><h4>RERA</h4><p>UPRERAPRJ2026</p></div>
+            <div class="hero-stat"><h4>Acreage</h4><p>575 Acres</p></div>
+            <div class="hero-stat"><h4>Location</h4><p>NH-2, Vrindavan</p></div>
+        </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="gallery">
+        <div class="gallery-main">
+            <img id="galleryImg" src="https://images.unsplash.com/photo-1544161513-0179fe746fd5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Suncity Anantam">
+            <div class="gallery-nav">
+                <button class="active" onclick="switchImg(0, this)">01</button>
+                <button onclick="switchImg(1, this)">02</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDITORIAL -->
+    <div class="editorial">
+        <div><h2>A Glimpse of Grandeur</h2></div>
+        <div class="editorial-body">
+            <p>Suncity Anantam is not just a real estate development; it is the genesis of Vrindavan's evolution into a world-class smart city. Spanning an incredible 575 acres, this sprawling township is a masterclass in scale, vision, and spiritual urban planning. Designed for the modern devotee, it offers the ultimate sanctuary where heritage meets high-tech infrastructure.</p>
+            <p>Here, the ancient ethos of Brij is preserved while futuristic infrastructure is deployed. The township features expansive multi-lane boulevards, a massive central park system, and dedicated zones for commercial, educational, and healthcare facilities. Anantam offers premium residential plots, allowing visionary families to build custom ancestral homes in the holiest city on earth.</p>
+            <p>Every aspect of Anantam is engineered for peace of mind. The development is completely free of overhead electrical wires, preserving the serene Vrindavan skyline. A 5-tier security grid ensures that your family and property are protected 24/7. Whether you are looking for a spiritual retreat or a high-appreciation asset, Suncity Anantam is the definitive choice for legacy investment.</p>
+        </div>
+    </div>
+
+    <!-- AMENITIES -->
+    <div class="amenities">
+        <div class="amenities-inner">
+            <h2>The Luxury Suite</h2>
+            <div class="amenity-grid">
+                <div class="amenity-card">
+                    <div class="amenity-check"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">575 Acre Masterplan</div>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-check active"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">Zero Overhead Wiring</div>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-check"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">Commercial & Retail Zones</div>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-check"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">5-Tier Security Grid</div>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-check"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">Massive Central Park</div>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-check"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">Spiritual Wellness Centers</div>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-check"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">Multi-Lane Boulevards</div>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-check"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">Healthcare & Education</div>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-check"><i class="fa fa-check"></i></div>
+                    <div class="amenity-label">Premium Plots</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCATION MAP -->
+    <div class="location">
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.9!2d77.6497!3d27.5706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397371a9abffffff%3A0x123456!2sSuncity+Anantam%2C+Vrindavan!5e0!3m2!1sen!2sin!4v1"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <div class="location-list">
+            <h3>Location Advantage</h3>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 0 KM Govind Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 0 KM Chandrodaya Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 2.5 KM Maa Vaishno Devi & Priya Kant Ju Balloon Temple</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 3 KM Iskcon Temple</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 3 KM Prem Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 6 KM Bankey Bihari Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 0 KM Keshav Madhav Hospital</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 5 KM GLA University</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 10 KM RD Medical College</div>
+        </div>
+    </div>
+
+    <!-- SITE PLAN -->
+    <div class="siteplan">
+        <div class="siteplan-inner">
+            <h2>Master Site Plan</h2>
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Anantam Site Plan">
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+        <h2>Secure Your Legacy at Anantam</h2>
+        <p>Private viewings and exclusive plot maps available for serious inquiries.</p>
+        <a href="index.html#contact" class="cta-btn">Request Pricing</a>
+        <a href="https://wa.me/919899414811?text=I am interested in Suncity Anantam. Please share details." class="cta-btn-outline" target="_blank"><i class="fab fa-whatsapp"></i> Whatsapp Us</a>
+    </div>
+
+    <footer>
+        <p>Â© 2026 BRICKONN Luxury Real Estate. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const imgs = [
+            'https://images.unsplash.com/photo-1544161513-0179fe746fd5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'
+        ];
+        function switchImg(idx, btn) {
+            document.getElementById('galleryImg').src = imgs[idx];
+            document.querySelectorAll('.gallery-nav button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    
+    // Infinite horizontal scroll for amenity section
+    const amenGrid = document.querySelector('.amenity-grid');
+    if (amenGrid) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'amenity-scroll-wrapper';
+        amenGrid.parentNode.insertBefore(wrapper, amenGrid);
+        wrapper.appendChild(amenGrid);
+        // Duplicate cards for seamless loop
+        amenGrid.innerHTML = amenGrid.innerHTML + amenGrid.innerHTML;
+    }
+    </script>
+</body>
+</html>
+

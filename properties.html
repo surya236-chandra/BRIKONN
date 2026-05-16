@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | BRICKONN Luxury Real Estate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="logo.png" alt="BRICKONN Logo" class="brand-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x60/111111/A6192E?text=BRICKONN';">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">The Agency</a></li>
+                <li><a href="properties.html" class="active">Portfolio</a></li>
+                <li><a href="projects.html">Developments</a></li>
+                <li><a href="blog.html">Journal</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <i class="fa-solid fa-bars hamburger"></i>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero" style="min-height: 50vh; height: 50vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div class="hero-content">
+            <h1>Property <span>Portfolio</span></h1>
+            <p>An Exclusive Collection of Luxury Real Estate</p>
+        </div>
+    </section>
+
+    <!-- Portfolio List -->
+    <section class="featured-properties">
+        <div class="container">
+            <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 50px; flex-wrap: wrap;">
+                <button class="btn btn-primary" style="padding: 10px 25px;">All Assets</button>
+                <button class="btn btn-outline" style="padding: 10px 25px;">Estates</button>
+                <button class="btn btn-outline" style="padding: 10px 25px;">Penthouses</button>
+                <button class="btn btn-outline" style="padding: 10px 25px;">Commercial</button>
+            </div>
+
+            <div class="properties-grid">
+                <!-- Penthouse -->
+                <div class="property-card">
+                    <div class="property-badge">Penthouse</div>
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1e541890ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Premium Flat">
+                    </div>
+                    <div class="property-details">
+                        <div class="property-price">$18,500,000</div>
+                        <h3 class="property-title">The Crown Penthouse</h3>
+                        <div class="property-location"><i class="fa-solid fa-map-marker-alt"></i> Chicago, IL</div>
+                        <div class="property-amenities">
+                            <span class="amenity"><i class="fa-solid fa-bed"></i> 4 Beds</span>
+                            <span class="amenity"><i class="fa-solid fa-bath"></i> 4.5 Baths</span>
+                            <span class="amenity"><i class="fa-solid fa-ruler-combined"></i> 6,800 sqft</span>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; border-color: var(--text-dark);" onclick="document.querySelector('.popup-overlay').classList.add('active')">Request Private Viewing</button>
+                    </div>
+                </div>
+
+                <!-- Estate -->
+                <div class="property-card">
+                    <div class="property-badge">Estate</div>
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1175&q=80" alt="Luxury Villa">
+                    </div>
+                    <div class="property-details">
+                        <div class="property-price">$32,000,000</div>
+                        <h3 class="property-title">Oceanic Manor</h3>
+                        <div class="property-location"><i class="fa-solid fa-map-marker-alt"></i> Miami, FL</div>
+                        <div class="property-amenities">
+                            <span class="amenity"><i class="fa-solid fa-bed"></i> 8 Beds</span>
+                            <span class="amenity"><i class="fa-solid fa-bath"></i> 10 Baths</span>
+                            <span class="amenity"><i class="fa-solid fa-ruler-combined"></i> 15,500 sqft</span>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; border-color: var(--text-dark);" onclick="document.querySelector('.popup-overlay').classList.add('active')">Request Private Viewing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 60px 0 30px; text-align: center;">
+        <img src="logo.png" alt="BRICKONN Logo" class="brand-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x60/111111/A6192E?text=BRICKONN';" style="height: 50px; margin: 0 auto 20px; filter: brightness(0) invert(1);">
+        <p style="color: #777; font-size: 0.85rem;">&copy; 2026 BRICKONN Luxury Real Estate. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Inquiry Popup Included via Script -->
+    <div class="popup-overlay">
+        <div class="popup-content">
+            <i class="fa-solid fa-times close-popup"></i>
+            <h3>Private Viewing</h3>
+            <p>Schedule a confidential property tour with a senior partner.</p>
+            <form>
+                <input type="text" placeholder="Full Name" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="email" placeholder="Email Address">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

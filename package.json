@@ -1,0 +1,14 @@
+{
+  "name": "brikonn-luxury-real-estate",
+  "version": "1.0.0",
+  "description": "Premium Luxury Real Estate Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "serve .",
+    "start": "serve .",
+    "build": "echo 'No build step required for static site'"
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}
