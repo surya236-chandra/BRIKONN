@@ -6,6 +6,9 @@
     <meta name="description" content="BRICKONN - Luxury Real Estate. Premium Living Experiences.">
     <title>BRICKONN | Luxury Real Estate</title>
     
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -14,197 +17,359 @@
 </head>
 <body>
 
+    <!-- Progress Bar -->
+    <div id="progress-bar"></div>
+
     <!-- Header Navigation -->
     <header id="mainHeader">
         <div class="container navbar">
             <div class="logo-container">
                 <a href="#home">
-                    <!-- Fixed SVG: Increased height to 120 to fit the white tagline -->
                     <svg width="280" height="110" viewBox="0 0 300 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-logo">
-                        <mask id="brick-mask" fill="white">
-                            <rect width="300" height="120" />
-                            <path d="M70 45H100M70 55H100M105 30H145M105 45H145M105 60H145M150 45H180M150 55H180" stroke="black" stroke-width="2"/>
-                        </mask>
-                        
-                        <g mask="url(#brick-mask)">
-                            <path d="M70 65V35L100 25V65H70Z" fill="currentColor"/>
-                            <path d="M105 65V10L145 20V65H105Z" fill="currentColor"/>
-                            <path d="M150 65V25L180 35V65H150Z" fill="currentColor"/>
+                        <g>
+                            <path d="M70 65V35L100 25V65H70Z" fill="#D90429"/>
+                            <path d="M70 45H100M70 55H100" stroke="white" stroke-width="2"/>
+                            <path d="M105 65V10L145 20V65H105Z" fill="white"/>
+                            <path d="M105 30H145M105 45H145M105 60H145" stroke="#D90429" stroke-width="2"/>
+                            <path d="M150 65V25L180 35V65H150Z" fill="#D90429"/>
+                            <path d="M150 45H180M150 55H180" stroke="white" stroke-width="2"/>
                         </g>
-                        
-                        <path d="M30 72C100 65 200 65 270 72" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-                        
-                        <text x="150" y="94" text-anchor="middle" fill="currentColor" font-family="Inter" font-weight="900" font-size="32" letter-spacing="0">BRICKONN</text>
-                        
-                        <!-- Tagline is now white AND visible (increased SVG height) -->
+                        <path d="M30 72C100 65 200 65 270 72" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+                        <text x="150" y="94" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" letter-spacing="0">
+                            <tspan fill="#D90429">BRICK</tspan><tspan fill="white">ONN</tspan>
+                        </text>
                         <text x="150" y="112" text-anchor="middle" fill="white" font-family="Inter" font-weight="700" font-size="9" letter-spacing="1">BUILDING TRUST, BRICK BY BRICK</text>
                     </svg>
                 </a>
             </div>
             <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#portfolio">Properties</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home" class="active">HOME</a></li>
+                <li><a href="#portfolio">PROJECTS</a></li>
+                <li><a href="#services">SERVICES</a></li>
+                <li><a href="#about">THE AGENCY</a></li>
+                <li><a href="#contact">CONTACT</a></li>
             </ul>
             <div class="header-action">
-                <a href="#contact" class="btn btn-red" style="padding: 12px 24px; font-size: 14px;">Contact Us</a>
+                <a href="#contact" class="btn btn-red" style="padding: 14px 28px; border-radius: 0; font-weight: 800;">BOOK A TOUR</a>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Luxury Home" class="hero-bg">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1>Experience Luxury Living</h1>
-            <p>We provide exclusive access to the world's most magnificent properties and architectural masterpieces.</p>
-            <div style="display: flex; gap: 16px; justify-content: center;">
-                <a href="#portfolio" class="btn btn-red">Explore Properties</a>
-                <a href="#about" class="btn btn-outline" style="border-color: white; color: white;">Our Agency</a>
+        <img src="premium_skyscraper_hero_1778864819102.png" alt="Hero" class="hero-bg" style="object-position: center center;">
+        <div class="hero-overlay" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.3));"></div>
+        <div class="hero-content reveal active">
+            <h1 style="font-size: 85px; font-weight: 900; letter-spacing: -2px; line-height: 0.85;">THE PINNACLE OF <br><span style="color: var(--primary-red);">LUXURY LIVING</span></h1>
+            <p style="font-size: 20px; max-width: 700px; margin: 30px auto; opacity: 0.9;">Curating the world's most exceptional real estate portfolios with absolute precision and divine tranquility.</p>
+            <div style="margin-top: 50px;">
+                <a href="#portfolio" class="btn btn-red" style="border-radius: 0; padding: 18px 40px; font-size: 16px;">EXPLORE COLLECTION</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (FULL WIDTH PREMIUM) -->
+    <section id="about" style="padding: 140px 0; background: white;">
+        <div class="container">
+            <div class="reveal" style="text-align: center; max-width: 900px; margin: 0 auto;">
+                <span style="color: var(--primary-red); font-weight: 800; letter-spacing: 5px; font-size: 13px;">THE BRICKONN LEGACY</span>
+                <h2 style="font-size: 56px; margin: 20px 0 40px; line-height: 1.1; font-weight: 900;">Redefining the Horizon of <br>Vrindavan Real Estate.</h2>
+                <p style="font-size: 20px; line-height: 1.8; color: #555;">Since 2004, we have been the bridge between spiritual heritage and modern grandeur. Our mission is to provide more than just properties—we deliver a legacy of trust and architectural perfection.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 80px;">
+                    <div class="counter-box reveal" data-target="20" data-suffix="+" style="border-left: 3px solid var(--primary-red); padding-left: 24px; text-align: left;">
+                        <h4 class="count" style="font-size: 36px; margin-bottom: 5px;">0</h4>
+                        <p style="font-weight: 700; color: #888; font-size: 12px; letter-spacing: 2px;">YEARS OF TRUST</p>
+                    </div>
+                    <div class="counter-box reveal" data-target="500" data-suffix="+" style="border-left: 3px solid #111; padding-left: 24px; text-align: left;">
+                        <h4 class="count" style="font-size: 36px; margin-bottom: 5px;">0</h4>
+                        <p style="font-weight: 700; color: #888; font-size: 12px; letter-spacing: 2px;">HAPPY FAMILIES</p>
+                    </div>
+                    <div class="counter-box reveal" data-target="100" data-suffix="%" style="border-left: 3px solid var(--primary-red); padding-left: 24px; text-align: left;">
+                        <h4 class="count" style="font-size: 36px; margin-bottom: 5px;">0</h4>
+                        <p style="font-weight: 700; color: #888; font-size: 12px; letter-spacing: 2px;">DISCRETION</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Section (CLEAN & SHARP) -->
+    <section id="portfolio" style="background: #F4F4F4; padding: 140px 0;">
+        <div class="container">
+            <div class="reveal" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 80px;">
+                <div>
+                    <span style="color: var(--primary-red); font-weight: 800; letter-spacing: 5px; font-size: 13px;">EXCLUSIVE PROJECTS</span>
+                    <h2 style="font-size: 48px; margin-top: 15px; font-weight: 900;">The Vrindavan Collection</h2>
+                </div>
+                <a href="#contact" style="color: #111; font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--primary-red); padding-bottom: 5px;">VIEW ALL PROJECTS</a>
+            </div>
+
+            <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 40px;">
+                <!-- Project 1: Suncity Anantam -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: var(--primary-red); color: white;">LUXURY TOWNSHIP</span>
+                        <img src="https://images.unsplash.com/photo-1544161513-0179fe746fd5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Suncity Anantam">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">Suncity Anantam</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">A massive 575-acre spiritual smart city township blending spiritual heritage with modern urban infrastructure.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-shield-alt" style="color: var(--primary-red); width: 20px;"></i> 5-Tier Advanced Security</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-map-marker-alt" style="color: var(--primary-red); width: 20px;"></i> Strategic NH-2 Connectivity</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-h-square" style="color: var(--primary-red); width: 20px;"></i> Temple & Wellness Zones</div>
+                        </div>
+                        <a href="anantam.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+                <!-- Project 2: Suncity Govind Sharnam -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: #111; color: white;">PREMIUM PLOTS</span>
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Govind Sharnam">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">Govind Sharnam</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">A spiritual sanctuary near Bankey Bihari and Prem Mandir, offering modern luxury and divine tranquility.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-spa" style="color: var(--primary-red); width: 20px;"></i> Vedic Wellness Spa</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-clock" style="color: var(--primary-red); width: 20px;"></i> 5m to Prem Mandir</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-leaf" style="color: var(--primary-red); width: 20px;"></i> Botanical Gardens</div>
+                        </div>
+                        <a href="govind-sharnam.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+                <!-- Project 3: Suncity Antara -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: var(--primary-red); color: white;">RETAIL & SERVICE APTS</span>
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Suncity Antara">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">Suncity Antara</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">Strategic retail and hospitality hub on NH-2, offering prime visibility and world-class facilities for businesses.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-concierge-bell" style="color: var(--primary-red); width: 20px;"></i> 24/7 Hotel-Grade Maint.</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-building" style="color: var(--primary-red); width: 20px;"></i> Prime NH-2 Visibility</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-utensils" style="color: var(--primary-red); width: 20px;"></i> Premium Commercial Hub</div>
+                        </div>
+                        <a href="antara.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+                <!-- Project 4: Suncity Anantam Heights -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: #111; color: white;">HIGH-RISE LUXURY</span>
+                        <img src="https://images.unsplash.com/photo-1545324418-f1d3c5b5a291?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Anantam Heights">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">Anantam Heights</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">Premium high-rise living offering breathtaking views of the Vrindavan skyline and state-of-the-art amenities.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-cloud" style="color: var(--primary-red); width: 20px;"></i> Exclusive Sky Lounge</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-snowflake" style="color: var(--primary-red); width: 20px;"></i> VRF Air Conditioning</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-dumbbell" style="color: var(--primary-red); width: 20px;"></i> Sky Garden & Gym</div>
+                        </div>
+                        <a href="heights.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+                <!-- Project 5: Anantam Luxury Villas -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: var(--primary-red); color: white;">PALATIAL VILLAS</span>
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Anantam Luxury Villas">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">Anantam Villas</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">Independent palatial structures offering privacy, architectural grandeur, and multi-generational luxury living.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-home" style="color: var(--primary-red); width: 20px;"></i> Expandable Floor Plans</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-compass" style="color: var(--primary-red); width: 20px;"></i> Vastu-Compliant Design</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-leaf" style="color: var(--primary-red); width: 20px;"></i> Private Courtyards</div>
+                        </div>
+                        <a href="villas.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+                <!-- Project 6: Alpha Sky Villas -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: #111; color: white;">ELITE VILLAS</span>
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Alpha Sky Villas">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">Alpha Sky Villas</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">Ultra-exclusive palatial homes for the world's most discerning families in the heart of Vrindavan.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-gem" style="color: var(--primary-red); width: 20px;"></i> Bespoke Luxury Finishes</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-infinity" style="color: var(--primary-red); width: 20px;"></i> Private Infinity Pool</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-user-shield" style="color: var(--primary-red); width: 20px;"></i> 24/7 Private Security</div>
+                        </div>
+                        <a href="villas.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+                <!-- Project 7: Omaxe -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: var(--primary-red); color: white;">OMAXE · MATHURA</span>
+                        <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Omaxe Mathura">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">Omaxe Mathura</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">Premium township by Omaxe Group, strategically located in Mathura with world-class amenities and supreme connectivity.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-building" style="color: var(--primary-red); width: 20px;"></i> Mixed-Use Development</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-map-marker-alt" style="color: var(--primary-red); width: 20px;"></i> Prime Mathura Location</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-star" style="color: var(--primary-red); width: 20px;"></i> Omaxe Group Legacy</div>
+                        </div>
+                        <a href="omaxe.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+                <!-- Project 8: KB Reality -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: #111; color: white;">KB REALITY · KAAL ROAD</span>
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="KB Reality">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">KB Reality</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">Premium residential development on the strategic Kaal Road corridor, offering modern homes with exceptional infrastructure.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-road" style="color: var(--primary-red); width: 20px;"></i> Kaal Road, Vrindavan</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-home" style="color: var(--primary-red); width: 20px;"></i> Residential Plots</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-shield-alt" style="color: var(--primary-red); width: 20px;"></i> Gated Community</div>
+                        </div>
+                        <a href="kb-reality.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+                <!-- Project 9: Hanumant Vihar -->
+                <div class="p-card reveal">
+                    <div class="p-img" style="height: 400px;">
+                        <span class="p-tag" style="background: var(--primary-red); color: white;">HANUMANT VIHAR</span>
+                        <img src="https://images.unsplash.com/photo-1625602812206-5ec545ca1231?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Hanumant Vihar">
+                    </div>
+                    <div class="p-content" style="padding: 40px; background: white;">
+                        <h3 style="font-size: 26px; margin-bottom: 10px;">Hanumant Vihar</h3>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 15px;">A serene residential township blessed by divine surroundings, offering peaceful family living in Vrindavan's spiritual heartland.</p>
+                        <div class="p-specs" style="margin-bottom: 30px; font-size: 13px; color: #111; line-height: 1.8;">
+                            <div style="margin-bottom: 5px;"><i class="fa fa-om" style="color: var(--primary-red); width: 20px;"></i> Spiritual Locale</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-leaf" style="color: var(--primary-red); width: 20px;"></i> Green Residential Zone</div>
+                            <div style="margin-bottom: 5px;"><i class="fa fa-users" style="color: var(--primary-red); width: 20px;"></i> Community Living</div>
+                        </div>
+                        <a href="hanumant-vihar.html" style="color: var(--primary-red); font-weight: 800; text-decoration: none; font-size: 13px; letter-spacing: 1px;">EXPLORE PROJECT <i class="fa fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Testimonials Section (NEW: Interactive Spotlight) -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="reveal" style="text-align: center;">
+                <span style="color: var(--primary-red); font-weight: 800; letter-spacing: 5px; font-size: 13px;">TESTIMONIALS</span>
+                <h2 style="font-size: 48px; margin-top: 15px; font-weight: 900;">What Our Clients Say</h2>
+            </div>
+            
+            <div class="t-grid">
+                <!-- Testimonial 1 -->
+                <div class="t-card reveal">
+                    <i class="fa fa-quote-right quote-icon"></i>
+                    <p>"BRICKONN transformed our vision of a dream home into a reality. Their attention to architectural detail in Suncity Anantam is unparalleled in the Vrindavan market."</p>
+                    <div class="t-user">
+                        <img src="https://i.pravatar.cc/150?u=1" alt="Client">
+                        <div>
+                            <h4>Vikram Malhotra</h4>
+                            <span>Entrepreneur, Delhi</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="t-card reveal" style="transition-delay: 0.1s;">
+                    <i class="fa fa-quote-right quote-icon"></i>
+                    <p>"The team's discretion and market intelligence were vital in securing our family estate. They are the only partners I trust for luxury real estate in India."</p>
+                    <div class="t-user">
+                        <img src="https://i.pravatar.cc/150?u=2" alt="Client">
+                        <div>
+                            <h4>Sanjay Kapoor</h4>
+                            <span>HNW Investor</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="t-card reveal" style="transition-delay: 0.2s;">
+                    <i class="fa fa-quote-right quote-icon"></i>
+                    <p>"Alpha Sky Villas is a masterpiece, and BRICKONN's guidance throughout the acquisition was flawless. A truly world-class experience from start to finish."</p>
+                    <div class="t-user">
+                        <img src="https://i.pravatar.cc/150?u=3" alt="Client">
+                        <div>
+                            <h4>Ananya Sharma</h4>
+                            <span>Architectural Critic</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services">
+    <section id="services" style="padding: 140px 0; background: #111; color: white; position: relative; overflow: hidden;">
         <div class="container">
-            <div class="section-title">
-                <h2>Our Premium Services</h2>
-                <p>Tailored solutions for discerning clients who demand the very best in real estate.</p>
+            <div class="reveal" style="text-align: center; margin-bottom: 80px;">
+                <span style="color: var(--primary-red); font-weight: 800; letter-spacing: 5px; font-size: 13px;">OUR EXPERTISE</span>
+                <h2 style="font-size: 48px; margin-top: 15px; font-weight: 900; color: white;">Elite Real Estate Services</h2>
             </div>
             
-            <div class="grid">
-                <div class="card">
-                    <div class="card-icon"><i class="fa fa-handshake"></i></div>
-                    <h3>Acquisition</h3>
-                    <p>Strategic property sourcing and negotiation to secure your ideal residence or investment.</p>
+            <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <div class="reveal s-card" style="background: rgba(255,255,255,0.05); padding: 60px 40px; border-left: 4px solid var(--primary-red);">
+                    <i class="fa fa-handshake" style="font-size: 40px; color: var(--primary-red); margin-bottom: 30px;"></i>
+                    <h3 style="font-size: 22px; margin-bottom: 20px;">Strategic Acquisition</h3>
+                    <p style="color: #888; line-height: 1.8;">Securing the most coveted off-market residences through elite negotiation and market dominance.</p>
                 </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fa fa-chart-line"></i></div>
-                    <h3>Consultancy</h3>
-                    <p>Expert market analysis and investment strategies for high-net-worth portfolios.</p>
+                <div class="reveal s-card" style="background: rgba(255,255,255,0.05); padding: 60px 40px; border-left: 4px solid white; transition-delay: 0.1s;">
+                    <i class="fa fa-chart-line" style="font-size: 40px; color: var(--primary-red); margin-bottom: 30px;"></i>
+                    <h3 style="font-size: 22px; margin-bottom: 20px;">Luxury Consultancy</h3>
+                    <p style="color: #888; line-height: 1.8;">Deep market intelligence and investment strategies tailored for the world's most discerning portfolios.</p>
                 </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fa fa-key"></i></div>
-                    <h3>Management</h3>
-                    <p>Comprehensive estate management and white-glove concierge services.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Property Portfolio -->
-    <section id="portfolio" style="background-color: var(--bg-off);">
-        <div class="container">
-            <div class="section-title">
-                <h2>The Portfolio</h2>
-                <p>A curated selection of off-market estates and premium developments.</p>
-            </div>
-            
-            <div class="grid">
-                <!-- Property 1 -->
-                <div class="p-card">
-                    <div class="p-img">
-                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Estate">
-                    </div>
-                    <div class="p-content">
-                        <span class="p-tag">Luxury Estate</span>
-                        <h3 style="font-size: 24px; margin-bottom: 8px;">The Sky Manor</h3>
-                        <p style="color: var(--text-grey); margin-bottom: 24px;">Beverly Hills • $18.5M</p>
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-weight: 500;"><i class="fa fa-bed"></i> 6 Beds</span>
-                            <a href="#contact" style="color: var(--primary-red); font-weight: 600; text-decoration: none;">View Detail <i class="fa fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Property 2 -->
-                <div class="p-card">
-                    <div class="p-img">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Villa">
-                    </div>
-                    <div class="p-content">
-                        <span class="p-tag">Modern Villa</span>
-                        <h3 style="font-size: 24px; margin-bottom: 8px;">Azure Waterfront</h3>
-                        <p style="color: var(--text-grey); margin-bottom: 24px;">Miami Beach • $12.2M</p>
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-weight: 500;"><i class="fa fa-bed"></i> 5 Beds</span>
-                            <a href="#contact" style="color: var(--primary-red); font-weight: 600; text-decoration: none;">View Detail <i class="fa fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Property 3 -->
-                <div class="p-card">
-                    <div class="p-img">
-                        <img src="https://images.unsplash.com/photo-1600566753086-00f18efc2291?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Penthouse">
-                    </div>
-                    <div class="p-content">
-                        <span class="p-tag">Penthouse</span>
-                        <h3 style="font-size: 24px; margin-bottom: 8px;">Summit Residences</h3>
-                        <p style="color: var(--text-grey); margin-bottom: 24px;">New York City • $9.8M</p>
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-weight: 500;"><i class="fa fa-bed"></i> 4 Beds</span>
-                            <a href="#contact" style="color: var(--primary-red); font-weight: 600; text-decoration: none;">View Detail <i class="fa fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
-                <div>
-                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Agency" style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-premium);">
-                </div>
-                <div>
-                    <h2 style="font-size: 48px; margin-bottom: 24px;">A Legacy of Trust</h2>
-                    <p style="font-size: 18px; color: var(--text-grey); margin-bottom: 32px;">For over two decades, BRICKONN has been at the forefront of luxury real estate, representing the most discerning clients in the global market.</p>
-                    <p style="margin-bottom: 40px;">Our approach is defined by deep market intelligence, absolute discretion, and an unwavering commitment to excellence. We don't just sell properties; we build lifelong partnerships.</p>
-                    <a href="#contact" class="btn btn-red">Contact Our Partners</a>
+                <div class="reveal s-card" style="background: rgba(255,255,255,0.05); padding: 60px 40px; border-left: 4px solid var(--primary-red); transition-delay: 0.2s;">
+                    <i class="fa fa-key" style="font-size: 40px; color: var(--primary-red); margin-bottom: 30px;"></i>
+                    <h3 style="font-size: 22px; margin-bottom: 20px;">Estate Management</h3>
+                    <p style="color: #888; line-height: 1.8;">Absolute discretion and white-glove management for your global estates and residences.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" style="background-color: var(--text-dark); color: white;">
+    <section id="contact" style="padding: 140px 0; background: white;">
         <div class="container">
-            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-                <h2 style="font-size: 48px; margin-bottom: 24px;">Private Consultation</h2>
-                <p style="font-size: 18px; opacity: 0.8; margin-bottom: 60px;">Reach out to our global headquarters for a confidential discussion regarding your property aspirations.</p>
-                
-                <form id="contactForm" style="text-align: left; background: white; padding: 60px; border-radius: var(--radius-lg); color: var(--text-dark);">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
-                        <div>
-                            <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">NAME</label>
-                            <input type="text" placeholder="Your Name" required style="width: 100%; padding: 16px; border: 1px solid var(--border-light); border-radius: 8px; font-family: 'Inter';">
+            <div class="reveal" style="display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;">
+                <div>
+                    <span style="color: var(--primary-red); font-weight: 800; letter-spacing: 5px; font-size: 13px;">GET IN TOUCH</span>
+                    <h2 style="font-size: 56px; margin: 20px 0 40px; font-weight: 900; line-height: 1.1;">Secure Your <br>Private Briefing.</h2>
+                    <p style="font-size: 18px; color: #666; line-height: 1.8; margin-bottom: 40px;">Our consultants are available for confidential discussions regarding your property aspirations in Vrindavan.</p>
+                </div>
+                <div style="background: #111; padding: 60px; border-radius: 0;">
+                    <form>
+                        <div style="margin-bottom: 25px;">
+                            <input type="text" placeholder="NAME" style="width: 100%; padding: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; font-family: 'Inter'; font-weight: 700;">
                         </div>
-                        <div>
-                            <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">EMAIL</label>
-                            <input type="email" placeholder="Your Email" required style="width: 100%; padding: 16px; border: 1px solid var(--border-light); border-radius: 8px; font-family: 'Inter';">
+                        <div style="margin-bottom: 25px;">
+                            <input type="email" placeholder="EMAIL" style="width: 100%; padding: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; font-family: 'Inter'; font-weight: 700;">
                         </div>
-                    </div>
-                    <div style="margin-bottom: 40px;">
-                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">MESSAGE</label>
-                        <textarea placeholder="How can we assist you?" required style="width: 100%; padding: 16px; border: 1px solid var(--border-light); border-radius: 8px; font-family: 'Inter'; height: 120px; resize: none;"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-red" style="width: 100%;">Send Inquiry</button>
-                </form>
+                        <div style="margin-bottom: 40px;">
+                            <textarea placeholder="MESSAGE" style="width: 100%; padding: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; font-family: 'Inter'; font-weight: 700; height: 120px; resize: none;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-red" style="width: 100%; border-radius: 0; padding: 20px; font-weight: 900; letter-spacing: 2px;">SEND INQUIRY</button>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer style="background: #000; color: white; padding: 100px 0 40px;">
         <div class="container">
-            <div class="footer-grid">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px;">
                 <div>
-                    <!-- Footer Logo -->
                     <svg width="240" height="110" viewBox="0 0 300 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M70 65V35L100 25V65H70Z" fill="white"/>
                         <path d="M105 65V10L145 20V65H105Z" fill="white"/>
@@ -213,34 +378,56 @@
                         <text x="150" y="94" text-anchor="middle" fill="white" font-family="Inter" font-weight="900" font-size="32" letter-spacing="0">BRICKONN</text>
                         <text x="150" y="112" text-anchor="middle" fill="white" font-family="Inter" font-weight="700" font-size="9" letter-spacing="1">BUILDING TRUST, BRICK BY BRICK</text>
                     </svg>
-                    <p style="margin-top: 24px; color: var(--text-grey);">The definitive destination for architectural excellence and luxury real estate.</p>
+                    <p style="margin-top: 30px; color: #666; line-height: 1.8;">The definitive authority for architectural excellence and luxury real estate.</p>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 24px;">EXPLORE</h4>
-                    <ul style="list-style: none; color: var(--text-grey);">
-                        <li style="margin-bottom: 12px;"><a href="#portfolio" style="color: inherit; text-decoration: none;">Portfolio</a></li>
-                        <li style="margin-bottom: 12px;"><a href="#about" style="color: inherit; text-decoration: none;">Our Agency</a></li>
-                        <li style="margin-bottom: 12px;"><a href="#services" style="color: inherit; text-decoration: none;">Services</a></li>
+                    <h4 style="font-size: 14px; letter-spacing: 2px; margin-bottom: 30px;">COLLECTION</h4>
+                    <ul style="list-style: none; color: #666;">
+                        <li style="margin-bottom: 15px;"><a href="#portfolio">Vrindavan Estates</a></li>
+                        <li style="margin-bottom: 15px;"><a href="#">High-Rise Collection</a></li>
+                        <li style="margin-bottom: 15px;"><a href="#">Bespoke Villas</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 24px;">SOCIAL</h4>
-                    <ul style="list-style: none; color: var(--text-grey);">
-                        <li style="margin-bottom: 12px;"><a href="#" style="color: inherit; text-decoration: none;">Instagram</a></li>
-                        <li style="margin-bottom: 12px;"><a href="#" style="color: inherit; text-decoration: none;">LinkedIn</a></li>
+                    <h4 style="font-size: 14px; letter-spacing: 2px; margin-bottom: 30px;">THE AGENCY</h4>
+                    <ul style="list-style: none; color: #666;">
+                        <li style="margin-bottom: 15px;"><a href="#about">Philosophy</a></li>
+                        <li style="margin-bottom: 15px;"><a href="#services">Services</a></li>
+                        <li style="margin-bottom: 15px;"><a href="#">Careers</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 24px;">CONTACT</h4>
-                    <p style="color: var(--text-grey);">New York • London • Dubai</p>
-                    <p style="color: var(--text-grey); margin-top: 8px;">concierge@brickonn.com</p>
+                    <h4 style="font-size: 14px; letter-spacing: 2px; margin-bottom: 30px;">SOCIAL</h4>
+                    <ul style="list-style: none; color: #666;">
+                        <li style="margin-bottom: 15px;"><a href="#">Instagram</a></li>
+                        <li style="margin-bottom: 15px;"><a href="#">LinkedIn</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
+            <div style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; text-align: center; color: #444; font-size: 11px; letter-spacing: 2px;">
                 &copy; 2026 BRICKONN LUXURY REAL ESTATE. ALL RIGHTS RESERVED.
             </div>
         </div>
     </footer>
+
+    <!-- Testimonial Spotlight Modal -->
+    <div id="testimonialModal" class="t-modal">
+        <div class="t-scrim"></div>
+        <div class="t-spotlight">
+            <div class="t-close"><i class="fa fa-times"></i></div>
+            <i class="fa fa-quote-right large-quote"></i>
+            <p id="modalQuote">...</p>
+            <div class="t-user" id="modalUser">
+                <!-- User details will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium WhatsApp Concierge -->
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-text">PRIVATE CONCIERGE</span>
+    </a>
 
     <!-- Custom JS -->
     <script src="script.js"></script>
