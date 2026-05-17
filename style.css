@@ -55,14 +55,14 @@ header {
   top: 0;
   width: 100%;
   z-index: 1000;
-  padding: 24px 0;
-  transition: var(--transition);
+  padding: 10px 0;
+  transition: padding 0.4s cubic-bezier(0.25, 1, 0.5, 1), background 0.4s ease;
   background: transparent;
 }
 
 header.scrolled {
-  padding: 12px 0;
-  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 4px 0;
+  background: rgba(255, 255, 255, 0.92) !important;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -80,43 +80,80 @@ header.scrolled {
   align-items: center;
 }
 
-.brand-logo {
-  height: 60px;
+.logo-3d-wrapper {
+  perspective: 1000px;
+  display: inline-block;
+  text-decoration: none;
+  transform-style: preserve-3d;
+}
+
+.brand-logo-img {
+  height: 120px;
   width: auto;
-  transition: var(--transition);
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease, height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  filter: drop-shadow(0px 5px 8px rgba(0,0,0,0.12)) drop-shadow(0px 12px 24px rgba(0,0,0,0.08));
+  transform-style: preserve-3d;
 }
 
-/* On scroll, we invert the white parts of the SVG so they don't disappear on the white header */
-header.scrolled .brand-logo [fill="white"],
-header.scrolled .brand-logo [stroke="white"] {
-  fill: var(--text-dark);
-  stroke: var(--text-dark);
+header.scrolled .brand-logo-img {
+  height: 85px;
 }
 
-header.scrolled .brand-logo {
-  filter: none;
+.logo-3d-wrapper:hover .brand-logo-img {
+  transform: rotateX(15deg) rotateY(-15deg) translateZ(15px) scale(1.08);
+  filter: drop-shadow(0px 10px 15px rgba(197, 22, 36, 0.2)) drop-shadow(0px 25px 35px rgba(0,0,0,0.15));
+}
+
+/* Footer Luxury Logo Card Style */
+.footer-logo-card {
+  background: white;
+  padding: 18px 24px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease;
+}
+
+.footer-logo-card img {
+  height: 95px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.08));
+}
+
+.footer-logo-card:hover {
+  transform: rotateX(12deg) rotateY(-12deg) translateZ(15px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(197, 22, 36, 0.25), 0 15px 25px rgba(0,0,0,0.3);
 }
 
 .nav-links {
   display: flex;
-  gap: 40px;
+  gap: 0;
+  list-style: none;
 }
 
 .nav-links a {
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  color: white;
-  transition: var(--transition);
+  text-decoration: none !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.05em !important;
+  color: #333 !important;
+  border-bottom: 2px solid transparent !important;
+  padding-bottom: 5px !important;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important;
 }
 
 header.scrolled .nav-links a {
-  color: var(--text-dark);
+  color: #111 !important;
 }
 
 .nav-links a:hover, .nav-links a.active {
+  font-weight: 600 !important;
   color: var(--primary-red) !important;
+  border-bottom: 2px solid var(--primary-red) !important;
 }
 
 /* Hero Section */
@@ -139,12 +176,6 @@ header.scrolled .nav-links a {
   height: 100%;
   object-fit: cover;
   z-index: -2;
-  animation: kenburns 20s infinite alternate linear;
-}
-
-@keyframes kenburns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.15); }
 }
 
 .hero-overlay {
@@ -195,10 +226,52 @@ header.scrolled .nav-links a {
   opacity: 0.9;
 }
 
+/* Premium Shiny Text Effects */
+.shiny-text-dark {
+  background: linear-gradient(
+    110deg,
+    #111111 0%,
+    #444444 15%,
+    #111111 30%,
+    #111111 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine-text 5s linear infinite;
+  display: inline-block;
+  text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.shiny-text-red {
+  background: linear-gradient(
+    110deg,
+    var(--primary-red) 0%,
+    #ff4d4d 15%,
+    var(--primary-red) 30%,
+    var(--primary-red) 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine-text 5s linear infinite;
+  animation-delay: 2.5s; /* Offset for dynamic feel */
+  display: inline-block;
+  text-shadow: 0px 4px 20px rgba(217, 4, 41, 0.15);
+}
+
+@keyframes shine-text {
+  0% { background-position: -100% center; }
+  100% { background-position: 200% center; }
+}
+
 /* Section Spacing */
 section {
   padding: 120px 0;
 }
+
 
 .section-title {
   text-align: center;

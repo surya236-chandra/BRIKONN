@@ -1,0 +1,13 @@
+Here is your customized list of **9 expert-level image generation prompts** to paste directly into Gemini. 
+
+Each prompt is carefully designed to match the **breathtaking, ultra-royal, sandstone-and-gold palace aesthetic** of the hero image you uploaded, while ensuring every project gets its own distinct building type (towers, villas, commercial hubs, smart cities, and gated communities).
+
+---
+
+### 📋 The 9 Royal Real Estate Image Generation Prompts
+
+#### 1. Suncity Anantam (Spiritual Smart City)
+> **Prompt:** A massive, ultra-luxurious 575-acre smart city gated entry plaza in Vrindavan. Majestic sandstone palace architecture with grand arches, beautiful domes, wide paved avenues lined with green palm trees, traditional Indian spires in the background, sunlit pools, golden hour sunset light, cinematic architectural photography, ultra high resolution, premium catalog style.
+
+#### 2. Anantam Heights (High-Rise Luxury Towers)
+<truncated 3289 bytes>

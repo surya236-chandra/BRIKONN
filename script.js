@@ -54,7 +54,19 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCount();
     }
 
-    // Smooth scroll for nav links
+    // Smooth scroll for nav links & ScrollSpy Active state management
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = Array.from(navLinks)
+        .map(link => {
+            const targetId = link.getAttribute('href');
+            if (targetId && targetId.startsWith('#') && targetId !== '#') {
+                return document.querySelector(targetId);
+            }
+            return null;
+        })
+        .filter(el => el !== null);
+
+    // Smooth Scroll Click Handlers
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -62,6 +74,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (targetId === "#") return;
             const target = document.querySelector(targetId);
             if (target) {
+                // If it is a nav link, set active class immediately
+                if (this.closest('.nav-links')) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                }
+                
                 window.scrollTo({
                     top: target.offsetTop - 80,
                     behavior: 'smooth'
@@ -69,6 +87,39 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // ScrollSpy function to highlight link on scroll
+    function scrollSpy() {
+        let currentSectionId = '';
+        const scrollPosition = window.scrollY + 120; // offset to align with sticky nav
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                currentSectionId = section.getAttribute('id');
+            }
+        });
+
+        // Fallback to highlight 'HOME' when at the very top of the page
+        if (window.scrollY < 120) {
+            currentSectionId = 'home';
+        }
+
+        if (currentSectionId) {
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+    }
+
+    window.addEventListener('scroll', scrollSpy);
+    scrollSpy(); // Run initially
 
     // Testimonial Spotlight Logic
     const modal = document.getElementById('testimonialModal');
