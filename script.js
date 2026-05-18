@@ -170,3 +170,115 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// Welcome Banner Modal Logic
+const welcomeBanner = document.getElementById('welcomeBannerModal');
+const closeBannerBtn = document.querySelector('.banner-modal-close');
+const bannerScrim = document.querySelector('.banner-modal-scrim');
+if (welcomeBanner) {
+  const showBanner = () => {
+    welcomeBanner.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+  const hideBanner = () => {
+    welcomeBanner.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+  // Auto-show after 1.5s
+  setTimeout(showBanner, 1500);
+  if (closeBannerBtn) closeBannerBtn.addEventListener('click', hideBanner);
+  if (bannerScrim) bannerScrim.addEventListener('click', hideBanner);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && welcomeBanner.classList.contains('active')) hideBanner();
+  });
+}
+
+// Cinematic Video Lightbox Modal Logic
+const videoModal = document.getElementById('videoModal');
+const playVideoButtons = document.querySelectorAll('.video-trigger, #playHeroVideo');
+const closeVideoModal = document.querySelector('.video-modal-close');
+const videoScrim = document.querySelector('.video-modal-scrim');
+const modalVideoIframe = document.getElementById('modalVideoIframe');
+const modalVideoPlayer = document.getElementById('modalVideoPlayer');
+
+if (videoModal && (modalVideoIframe || modalVideoPlayer)) {
+    const defaultVideoSrc = 'brikonpopupvideo.mp4';
+    playVideoButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            const videoSource = button.getAttribute('data-video-src') || button.getAttribute('data-video-id') || defaultVideoSrc;
+            const isYouTube = videoSource.includes('youtube.com') || videoSource.includes('youtu.be') || (!videoSource.includes('.') && videoSource.length === 11);
+
+            if (isYouTube) {
+                let videoId = videoSource;
+                if (videoSource.includes('v=')) {
+                    videoId = videoSource.split('v=')[1].split('&')[0];
+                } else if (videoSource.includes('embed/')) {
+                    videoId = videoSource.split('embed/')[1].split('?')[0];
+                }
+                const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&enablejsapi=1`;
+
+                if (modalVideoPlayer) {
+                    modalVideoPlayer.style.display = 'none';
+                    modalVideoPlayer.src = '';
+                }
+                if (modalVideoIframe) {
+                    modalVideoIframe.style.display = 'block';
+                    modalVideoIframe.src = embedUrl;
+                }
+            } else {
+                if (modalVideoIframe) {
+                    modalVideoIframe.style.display = 'none';
+                    modalVideoIframe.src = '';
+                }
+                if (modalVideoPlayer) {
+                    modalVideoPlayer.style.display = 'block';
+                    modalVideoPlayer.src = videoSource;
+                    modalVideoPlayer.play().catch(err => console.log('Autoplay blocked: ', err));
+                }
+            }
+            videoModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    const hideVideoModal = () => {
+        videoModal.classList.remove('active');
+        if (modalVideoIframe) {
+            modalVideoIframe.src = '';
+            modalVideoIframe.style.display = 'none';
+        }
+        if (modalVideoPlayer) {
+            modalVideoPlayer.pause();
+            modalVideoPlayer.src = '';
+            modalVideoPlayer.style.display = 'none';
+        }
+        document.body.style.overflow = '';
+    };
+
+    if (closeVideoModal) closeVideoModal.addEventListener('click', hideVideoModal);
+    if (videoScrim) videoScrim.addEventListener('click', hideVideoModal);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+            hideVideoModal();
+        }
+    });
+}
+
+// Global overflow guard: ensure scroll is unlocked when no modal is active
+function ensureScrollUnlock() {
+  const anyActive = document.querySelector('.t-modal.active') ||
+    (document.getElementById('videoModal') && document.getElementById('videoModal').classList.contains('active')) ||
+    (document.getElementById('welcomeBannerModal') && document.getElementById('welcomeBannerModal').classList.contains('active'));
+  if (!anyActive && document.body.style.overflow === 'hidden') {
+    document.body.style.overflow = '';
+  }
+}
+const guardObserver = new MutationObserver(ensureScrollUnlock);
+['testimonialModal', 'videoModal', 'welcomeBannerModal'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) guardObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+});
+// Also run on page load
+ensureScrollUnlock();
+window.addEventListener('load', ensureScrollUnlock);

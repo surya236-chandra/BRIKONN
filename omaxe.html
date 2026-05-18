@@ -108,7 +108,7 @@
 
     <div class="gallery">
         <div class="gallery-main">
-            <img id="galleryImg" src="omaxe-main.jpg" alt="Omaxe Mathura" style="filter: contrast(1.15) saturate(1.1) brightness(1.05);">
+            <img id="galleryImg" src="omaxe-main.jpg?v=1779131440" alt="Omaxe Mathura" style="filter: contrast(1.15) saturate(1.1) brightness(1.05);">
             <div class="gallery-nav">
                 <button class="active" onclick="switchImg(0,this)">01</button>
                 <button onclick="switchImg(1,this)">02</button>
@@ -178,7 +178,7 @@
 
     <footer><p>Â© 2026 BRICKONN Luxury Real Estate. All Rights Reserved.</p></footer>
     <script>
-        const imgs=['omaxe-main.jpg','omaxe2.jpg'];
+        const imgs=['omaxe-main.jpg?v=1779131440','omaxe2.jpg?v=1779131440'];
         function switchImg(idx,btn){document.getElementById('galleryImg').src=imgs[idx];document.querySelectorAll('.gallery-nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
     
     // Infinite horizontal scroll for amenity section
