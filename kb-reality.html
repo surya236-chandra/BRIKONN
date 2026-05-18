@@ -67,6 +67,25 @@
         .amenity-grid:hover{animation-play-state:paused}
         .amenity-card{min-width:240px !important;flex-shrink:0 !important}
         @keyframes amenityScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+            /* RESPONSIVE FOR INDIVIDUAL PAGES */
+        @media (max-width: 1024px) {
+            .editorial, .location { grid-template-columns: 1fr !important; }
+            .amenity-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 42px !important; }
+            .hero-stats { flex-direction: column; gap: 20px; border-top: none; }
+            .hero-stat { border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+            .gallery-main img { height: 350px !important; }
+            .editorial, .location { grid-template-columns: 1fr !important; gap: 40px !important; }
+            .amenity-grid { grid-template-columns: 1fr !important; padding: 10px 20px !important;}
+            .nav { padding: 15px 20px !important; flex-direction: column; gap: 15px; }
+            .hero, .gallery, .editorial, .amenities, .location, .siteplan, .cta { padding-left: 20px !important; padding-right: 20px !important; }
+            .editorial h2, .amenities h2, .siteplan h2, .cta h2 { font-size: 32px !important; }
+            .cta-btn-outline { margin-left: 0 !important; margin-top: 15px !important; display: block; }
+            .cta-btn { display: block; }
+            .gallery-nav { right: 10px; bottom: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -76,12 +95,12 @@
     </nav>
 
     <div class="hero">
-        <div class="hero-eyebrow">Residential Plots Â· Kaal Road, Vrindavan</div>
+        <div class="hero-eyebrow">Residential Plots Â· Raal Road, Vrindavan</div>
         <h1>KB Reality</h1>
         <div class="hero-badge">Premium Gated Residential Plots</div>
         <div class="hero-stats">
             <div class="hero-stat"><h4>Status</h4><p>Ongoing</p></div>
-            <div class="hero-stat"><h4>Location</h4><p>Kaal Road, Vrindavan</p></div>
+            <div class="hero-stat"><h4>Location</h4><p>Raal Road, Vrindavan</p></div>
             <div class="hero-stat"><h4>Type</h4><p>Residential Plots</p></div>
             <div class="hero-stat"><h4>Community</h4><p>Gated & Secured</p></div>
         </div>
@@ -100,9 +119,9 @@
     <div class="editorial">
         <div><h2>A Glimpse of Grandeur</h2></div>
         <div class="editorial-body">
-            <p>KB Reality is a premium gated residential plot development strategically located on the Kaal Road corridor in Vrindavan. This project offers the perfect intersection of affordability and premium living â€” providing families with the opportunity to construct their dream home within a secure, well-planned township in one of India's most spiritually significant cities.</p>
+            <p>KB Reality is a premium gated residential plot development strategically located on the Raal Road corridor in Vrindavan. This project offers the perfect intersection of affordability and premium living â€” providing families with the opportunity to construct their dream home within a secure, well-planned township in one of India's most spiritually significant cities.</p>
             <p>The development features wide internal roads, dedicated parks, and a robust security infrastructure that ensures peace of mind for all residents. The Vastu-compliant plot layouts allow for flexible, personalised construction, giving every family the freedom to build a home that perfectly reflects their vision and heritage.</p>
-            <p>Kaal Road is one of Vrindavan's most rapidly developing arterial corridors, providing seamless access to the city's major temples, markets, and educational institutions. An investment in KB Reality is an investment in a location that combines spiritual sanctity with immense real estate growth potential.</p>
+            <p>Raal Road is one of Vrindavan's most rapidly developing arterial corridors, providing seamless access to the city's major temples, markets, and educational institutions. An investment in KB Reality is an investment in a location that combines spiritual sanctity with immense real estate growth potential.</p>
         </div>
     </div>
 
@@ -111,7 +130,7 @@
             <h2>The Luxury Suite</h2>
             <div class="amenity-grid">
                 <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Gated Community</div></div>
-                <div class="amenity-card"><div class="amenity-check active"><i class="fa fa-check"></i></div><div class="amenity-label">Kaal Road Access</div></div>
+                <div class="amenity-card"><div class="amenity-check active"><i class="fa fa-check"></i></div><div class="amenity-label">Raal Road Access</div></div>
                 <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Vastu-Compliant Plots</div></div>
                 <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Wide Internal Roads</div></div>
                 <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">24/7 Security</div></div>
@@ -122,11 +141,11 @@
 
     <div class="location">
         <div class="map-container">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.5!2d77.6600!3d27.5750!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397371!2sKaal+Road+Vrindavan!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy"></iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.5!2d77.6600!3d27.5750!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397371!2sRaal+Road+Vrindavan!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy"></iframe>
         </div>
         <div class="location-list">
             <h3>Location Advantage</h3>
-            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 0 KM Kaal Road</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 0 KM Raal Road</div>
             <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 2 KM Prem Mandir</div>
             <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 3 KM Bankey Bihari Mandir</div>
             <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 3 KM Iskcon Temple</div>
@@ -151,7 +170,7 @@
     </div>
 
     <div class="cta">
-        <h2>Secure Your Plot on Kaal Road</h2>
+        <h2>Secure Your Plot on Raal Road</h2>
         <p>Request plot sizes, availability, and exclusive pricing details.</p>
         <a href="index.html#contact" class="cta-btn">Request Pricing</a>
         <a href="https://wa.me/919899414811?text=I am interested in KB Reality. Please share details." class="cta-btn-outline" target="_blank"><i class="fab fa-whatsapp"></i> Whatsapp Us</a>
@@ -247,4 +266,5 @@
     </script>
 </body>
 </html>
+
 

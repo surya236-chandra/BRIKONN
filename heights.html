@@ -75,6 +75,25 @@
         .amenity-grid:hover{animation-play-state:paused}
         .amenity-card{min-width:240px !important;flex-shrink:0 !important}
         @keyframes amenityScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+            /* RESPONSIVE FOR INDIVIDUAL PAGES */
+        @media (max-width: 1024px) {
+            .editorial, .location { grid-template-columns: 1fr !important; }
+            .amenity-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 42px !important; }
+            .hero-stats { flex-direction: column; gap: 20px; border-top: none; }
+            .hero-stat { border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+            .gallery-main img { height: 350px !important; }
+            .editorial, .location { grid-template-columns: 1fr !important; gap: 40px !important; }
+            .amenity-grid { grid-template-columns: 1fr !important; padding: 10px 20px !important;}
+            .nav { padding: 15px 20px !important; flex-direction: column; gap: 15px; }
+            .hero, .gallery, .editorial, .amenities, .location, .siteplan, .cta { padding-left: 20px !important; padding-right: 20px !important; }
+            .editorial h2, .amenities h2, .siteplan h2, .cta h2 { font-size: 32px !important; }
+            .cta-btn-outline { margin-left: 0 !important; margin-top: 15px !important; display: block; }
+            .cta-btn { display: block; }
+            .gallery-nav { right: 10px; bottom: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -97,7 +116,7 @@
 
     <div class="gallery">
         <div class="gallery-main">
-            <img id="galleryImg" src="premium_skyscraper_hero_1778864819102.png" alt="Anantam Heights" style="filter: contrast(1.05) saturate(1.1) brightness(1.02);">
+            <img id="galleryImg" src="heights-real.jpeg" alt="Anantam Heights" style="filter: contrast(1.05) saturate(1.1) brightness(1.02);">
             <div class="gallery-nav">
                 <button class="active" onclick="switchImg(0,this)">01</button>
                 <button onclick="switchImg(1,this)">02</button>
@@ -193,7 +212,7 @@
 
     <footer><p>© 2026 BRICKONN Luxury Real Estate. All Rights Reserved.</p></footer>
     <script>
-        const imgs=['premium_skyscraper_hero_1778864819102.png','ultrahd_township_hero_1778952915799.png','perfect_township_hero_1778953294691.png'];
+        const imgs=['heights-real.jpeg','ultrahd_township_hero_1778952915799.png','perfect_township_hero_1778953294691.png'];
         function switchImg(idx,btn){document.getElementById('galleryImg').src=imgs[idx];document.querySelectorAll('.gallery-nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
     
     // Infinite horizontal scroll for amenity section
@@ -281,5 +300,6 @@
     </script>
 </body>
 </html>
+
 
 
