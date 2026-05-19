@@ -1036,3 +1036,24 @@ footer li {
   transform: scale(1.1);
   color: var(--primary-red);
 }
+
+/* AGGRESSIVE MOBILE GRID OVERRIDES FOR INDEX.HTML INLINE STYLES */
+@media (max-width: 1024px) {
+    [style*="display: grid"] { grid-template-columns: 1fr !important; gap: 30px !important; }
+    [style*="display: flex"] { flex-wrap: wrap !important; }
+    [style*="padding: 140px 0"] { padding: 60px 0 !important; }
+    [style*="padding: 100px 0"] { padding: 60px 0 !important; }
+    [style*="padding: 60px"] { padding: 30px !important; }
+    [style*="font-size: 56px"] { font-size: 36px !important; line-height: 1.2 !important; }
+    [style*="font-size: 48px"] { font-size: 32px !important; line-height: 1.2 !important; }
+    [style*="font-size: 24px"] { font-size: 20px !important; }
+    
+    /* Contact Section Fixes */
+    #contact > .container > .reveal { grid-template-columns: 1fr !important; gap: 40px !important; }
+    #contact div[style*="padding: 60px"] { padding: 30px !important; }
+}
+@media (max-width: 768px) {
+    .hero-eyebrow { font-size: 11px !important; }
+    .hero h1 { font-size: 40px !important; }
+    .nav { padding: 15px !important; flex-wrap: wrap; }
+}
