@@ -118,6 +118,11 @@
             }
             .siteplan[style] { padding: 40px 20px !important; }
         }
+            html, body { overflow-x: hidden; width: 100%; position: relative; }
+        @media (max-width: 768px) {
+            .amenity-scroll-wrapper { margin: 0 -20px !important; }
+            .amenity-scroll-wrapper::before, .amenity-scroll-wrapper::after { width: 40px !important; }
+        }
     </style>
 </head>
 <body>
@@ -319,6 +324,7 @@
     </script>
 </body>
 </html>
+
 
 
 

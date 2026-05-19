@@ -92,6 +92,12 @@
             .cta-btn { display: block; width: 100%; text-align: center; }
             .gallery-nav { right: 10px; bottom: 10px; }
         }
+        
+        html, body { overflow-x: hidden; width: 100%; position: relative; }
+        @media (max-width: 768px) {
+            .amenity-scroll-wrapper { margin: 0 -20px !important; }
+            .amenity-scroll-wrapper::before, .amenity-scroll-wrapper::after { width: 40px !important; }
+        }
     </style>
 </head>
 <body>
