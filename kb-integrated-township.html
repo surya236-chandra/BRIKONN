@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KB Reality Integrated Township by BRICKONN - Shri Vivek Heritage residences at NH-19, Chhatikara, Vrindavan.">
+    <title>KB Reality Integrated Township | Shri Vivek Heritage | BRICKONN Luxury Portfolio</title>
+    <link rel="icon" type="image/png" href="/brikonlogo.png">
+    <link rel="apple-touch-icon" href="/brikonlogo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{--red:#C8102E;--cream:#f4f4f4;--text:#111;--muted:#666;--border:#e0e0e0}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#fff;color:var(--text);overflow-x:hidden}
+        .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:18px 60px;display:flex;justify-content:space-between;align-items:center}
+        .nav-back{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .2s}
+        .nav-back:hover{color:var(--red)}
+        .nav-logo-3d{perspective:800px;display:inline-block;text-decoration:none;transform-style:preserve-3d;transition:transform .5s}
+        .nav-logo-3d:hover{transform:rotateX(12deg) rotateY(-12deg) scale(1.08)}
+        .hero{padding:80px 60px 60px;max-width:1200px;margin:0 auto}
+        .hero-eyebrow{font-size:13px;color:var(--red);letter-spacing:3px;text-transform:uppercase;font-style:italic;margin-bottom:18px;font-family:'Playfair Display',serif}
+        .hero h1{font-family:'Playfair Display',serif;font-size:68px;font-weight:400;line-height:1.05;margin-bottom:20px}
+        .hero-badge{display:inline-block;border:2px solid var(--red);padding:10px 28px;font-size:13px;font-weight:800;letter-spacing:2px;color:var(--red);background:white;margin-bottom:40px;text-transform:uppercase}
+        .hero-stats{display:flex;gap:48px;border-top:1px solid var(--border);padding-top:30px;flex-wrap:wrap}
+        .hero-stat h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
+        .hero-stat p{font-size:15px;font-weight:800}
+        .gallery{padding:0 60px 80px;max-width:1200px;margin:0 auto}
+        .gallery-main{border-radius:20px;overflow:hidden;position:relative;background:#111}
+        .gallery-main img{width:100%;height:560px;object-fit:cover;display:block}
+        .gallery-nav{position:absolute;bottom:20px;right:24px;display:flex;gap:8px}
+        .gallery-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);backdrop-filter:blur(10px);color:white;font-size:13px;cursor:pointer;font-weight:700}
+        .gallery-nav button.active{background:rgba(255,255,255,.9);color:var(--text)}
+        .editorial{padding:80px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:80px}
+        .editorial h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;border-left:4px solid var(--red);padding-left:24px;line-height:1.2}
+        .editorial-body p{font-size:16px;line-height:1.9;color:#444;margin-bottom:20px;text-align:justify}
+        .panel{background:white;border:1px solid var(--border);border-radius:16px;padding:38px;box-shadow:0 20px 50px rgba(0,0,0,.05)}
+        .panel h2{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;margin-bottom:28px}
+        .spec-row{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--border);font-size:14px}
+        .spec-row:last-child{border-bottom:0}
+        .spec-row span:first-child{color:var(--muted);font-weight:600}
+        .spec-row span:last-child{text-align:right;font-weight:800}
+        .amenities{padding:80px 60px;background:var(--cream)}
+        .amenities-inner{max-width:1200px;margin:0 auto}
+        .amenities h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;text-align:center;margin-bottom:50px}
+        .amenity-scroll-wrapper{overflow:hidden;position:relative;padding:20px 0;margin:0 -60px}
+        .amenity-scroll-wrapper::before,.amenity-scroll-wrapper::after{content:'';position:absolute;top:0;height:100%;width:140px;z-index:2;pointer-events:none}
+        .amenity-scroll-wrapper::before{left:0;background:linear-gradient(to right,var(--cream) 0%,transparent 100%)}
+        .amenity-scroll-wrapper::after{right:0;background:linear-gradient(to left,var(--cream) 0%,transparent 100%)}
+        .amenity-grid{display:flex;gap:20px;width:max-content;animation:amenityScroll 34s linear infinite;padding:10px 60px}
+        .amenity-grid:hover{animation-play-state:paused}
+        .amenity-card{background:white;border-radius:16px;padding:34px 24px;text-align:center;border:1px solid var(--border);transition:all .3s ease}
+        .amenity-card{min-width:240px;flex-shrink:0}
+        .amenity-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.06);border-color:var(--red)}
+        .amenity-check{width:52px;height:52px;border-radius:50%;border:1px solid var(--red);background:var(--red);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:white;font-size:18px}
+        .amenity-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;line-height:1.5}
+        @keyframes amenityScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        .location{padding:80px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr;gap:60px;align-items:start}
+        .map-container{border-radius:16px;overflow:hidden}
+        .map-container iframe{width:100%;height:480px;border:0;display:block}
+        .location-list h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;margin-bottom:30px}
+        .loc-item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;font-size:14px;color:#444}
+        .loc-item i{color:var(--red);width:16px;font-size:12px}
+        .siteplan{padding:80px 60px;background:var(--cream)}
+        .siteplan-inner{max-width:1200px;margin:0 auto}
+        .siteplan h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;margin-bottom:40px}
+        .siteplan-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+        .siteplan-container{position:relative;overflow:hidden;border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:0 20px 40px rgba(0,0,0,.06);max-height:620px;display:flex;align-items:center;justify-content:center;cursor:grab}
+        .siteplan-container img{max-height:600px;width:100%;object-fit:contain;transform-origin:center center;transition:transform .3s cubic-bezier(.25,1,.5,1);background:white}
+        .map-container img{width:100%;height:480px;object-fit:cover;display:block}
+        .zoom-controls{position:absolute;top:20px;right:20px;z-index:10;display:flex;gap:8px}
+        .zoom-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:white;color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.08);transition:all .2s}
+        .zoom-btn:hover{border-color:var(--red);color:var(--red)}
+        .note-img{width:100%;border-radius:14px;border:1px solid var(--border);display:block}
+        .floorplans{padding:80px 60px;background:white}
+        .floorplans-inner{max-width:1200px;margin:0 auto}
+        .floorplans h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;text-align:center;margin-bottom:50px}
+        .floor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+        .floor-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:white;box-shadow:0 18px 36px rgba(0,0,0,.05)}
+        .floor-card img{width:100%;height:150px;object-fit:cover;display:block;background:var(--cream)}
+        .floor-card div{padding:20px}
+        .floor-card h3{font-size:15px;margin-bottom:8px}
+        .floor-card p{font-size:13px;line-height:1.6;color:var(--muted);font-weight:700}
+        .cta{padding:100px 60px;text-align:center}
+        .cta h2{font-family:'Playfair Display',serif;font-size:52px;font-weight:400;margin-bottom:20px}
+        .cta p{font-size:17px;color:var(--muted);margin-bottom:40px}
+        .cta-btn{display:inline-block;background:var(--red);color:white;padding:18px 50px;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:800;transition:background .3s}
+        .cta-btn:hover{background:#a00020}
+        .cta-btn-outline{display:inline-block;border:1px solid var(--text);color:var(--text);padding:18px 50px;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:700;margin-left:16px;transition:all .3s}
+        .cta-btn-outline:hover{background:var(--text);color:white}
+        footer{background:var(--text);color:#666;text-align:center;padding:40px;font-size:13px}
+        @media (max-width: 992px){
+            .editorial,.location,.siteplan-grid{grid-template-columns:1fr;gap:36px}
+            .floor-grid{grid-template-columns:repeat(2,1fr)}
+            .hero h1{font-size:50px}
+        }
+        @media (max-width: 768px){
+            .nav{padding:15px 20px;flex-direction:column;gap:14px}
+            .hero,.gallery,.editorial,.amenities,.location,.siteplan,.floorplans,.cta{padding-left:20px;padding-right:20px}
+            .hero h1{font-size:40px}
+            .hero-stats{gap:15px;border-top:0;flex-direction:column}
+            .hero-stat{border-bottom:1px solid var(--border);padding-bottom:10px}
+            .gallery-main img{height:350px}
+            .editorial h2,.amenities h2,.siteplan h2,.floorplans h2,.cta h2{font-size:32px}
+            .floor-grid{grid-template-columns:1fr}
+            .amenity-scroll-wrapper{margin:0 -20px}
+            .amenity-scroll-wrapper::before,.amenity-scroll-wrapper::after{width:40px}
+            .amenity-grid{padding:10px 20px}
+            .panel{padding:26px}
+            .spec-row{flex-direction:column;gap:6px}
+            .spec-row span:last-child{text-align:left}
+            .cta-btn,.cta-btn-outline{display:block;width:100%;margin-left:0;text-align:center}
+            .cta-btn-outline{margin-top:15px}
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html#portfolio" class="nav-back"><i class="fa fa-arrow-left"></i> Back to Portfolio</a>
+        <a href="index.html" class="nav-logo-3d"><img src="brikonlogo.png" alt="BRICKONN Logo" style="height:55px;width:auto;display:block;mix-blend-mode:multiply"></a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-eyebrow">Shri Vivek Heritage &middot; NH-19, Chhatikara, Vrindavan</div>
+        <h1>KB Reality Integrated Township</h1>
+        <div class="hero-badge">Ready To Move Premium Residences</div>
+        <div class="hero-stats">
+            <div class="hero-stat"><h4>Year</h4><p>2025</p></div>
+            <div class="hero-stat"><h4>Location</h4><p>NH-19, Chhatikara</p></div>
+            <div class="hero-stat"><h4>Size</h4><p>28 Acres</p></div>
+            <div class="hero-stat"><h4>Type</h4><p>Studio to 4BHK</p></div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-main">
+            <img id="galleryImg" src="kb-integrated-assets/heritage-main.jpg" alt="KB Reality Integrated Township">
+            <div class="gallery-nav">
+                <button class="active" onclick="switchImg(0,this)">01</button>
+                <button onclick="switchImg(1,this)">02</button>
+                <button onclick="switchImg(2,this)">03</button>
+                <button onclick="switchImg(3,this)">04</button>
+                <button onclick="switchImg(4,this)">05</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="editorial">
+        <div><h2>When Dream Homes Become Reality</h2></div>
+        <div class="editorial-body">
+            <p>KB Reality Integrated Township is presented with Shri Vivek Heritage project data from KB Group, bringing a ready-to-move residential address to NH-19, Chhatikara, Vrindavan. The development spans 28 acres and is planned around modern apartment living in a spiritually connected location.</p>
+            <p>The project offers studio, 1BHK, 2BHK, 3BHK, and 4BHK residences across a high-rise format with 25 floors and 3 towers. Its lifestyle mix includes wellness, recreation, landscaped green spaces, and social amenities designed for families, investors, and Vrindavan-focused homeowners.</p>
+            <p>Set near major temples and city conveniences, the project combines heritage-oriented surroundings with practical connectivity to Prem Mandir, ISKCON Temple, Banke Bihari Ji Temple, Char Dham Temple, and Mathura access routes.</p>
+        </div>
+    </section>
+
+    <section class="amenities">
+        <div class="amenities-inner">
+            <h2>The Luxury Suite</h2>
+            <div class="amenity-scroll-wrapper">
+                <div class="amenity-grid">
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Swimming Pool</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Gymnasium</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Children's Play Area</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Park</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Banquet Hall</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Jogging Track</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Badminton Court</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Yoga & Meditation Area</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Swimming Pool</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Gymnasium</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Children's Play Area</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Park</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Banquet Hall</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Jogging Track</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Badminton Court</div></div>
+                    <div class="amenity-card"><div class="amenity-check"><i class="fa fa-check"></i></div><div class="amenity-label">Yoga & Meditation Area</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location">
+        <div class="map-container">
+            <img src="kb-integrated-assets/heritage-map.png" alt="Shri Vivek Heritage location map">
+        </div>
+        <div class="location-list">
+            <h3>Location Advantage</h3>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 1 KM Char Dham Temple</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 3 KM Chandrodaya Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 4 KM Prem Mandir</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 5 KM ISKCON Temple</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 6 KM Banke Bihari Ji Temple</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 10 minutes from City Hospital</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> 2 hours from Delhi Central</div>
+        </div>
+    </section>
+
+    <section class="siteplan">
+        <div class="siteplan-inner">
+            <h2>Master Site Plan</h2>
+            <div class="siteplan-container">
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomSitePlan(0.15)" aria-label="Zoom in"><i class="fa fa-plus"></i></button>
+                    <button class="zoom-btn" onclick="zoomSitePlan(-0.15)" aria-label="Zoom out"><i class="fa fa-minus"></i></button>
+                    <button class="zoom-btn" onclick="resetSitePlanZoom()" aria-label="Reset zoom"><i class="fa fa-sync-alt"></i></button>
+                </div>
+                <img id="sitePlanImg" src="kb-integrated-assets/heritage-master-plan.jpg" alt="KB Reality Integrated Township Master Plan">
+            </div>
+        </div>
+    </section>
+
+    <section class="floorplans">
+        <div class="floorplans-inner">
+            <h2>Floor Plans</h2>
+            <div class="floor-grid">
+                <div class="floor-card"><img src="kb-integrated-assets/heritage-floorplan.webp" alt="Studio Apartment Floor Plan"><div><h3>Studio Apartment</h3><p>546 - 646 sq.ft.<br>Rs. 54 - 60.06 L</p></div></div>
+                <div class="floor-card"><img src="kb-integrated-assets/heritage-floorplan.webp" alt="1BHK Apartment Floor Plan"><div><h3>1BHK Apartments</h3><p>785 sq.ft.<br>Rs. 86.35 L</p></div></div>
+                <div class="floor-card"><img src="kb-integrated-assets/heritage-floorplan.webp" alt="2BHK Apartment Floor Plan"><div><h3>2BHK Apartments</h3><p>1400 sq.ft.<br>Rs. 1.54 Cr</p></div></div>
+                <div class="floor-card"><img src="kb-integrated-assets/heritage-floorplan.webp" alt="3BHK Apartment Floor Plan"><div><h3>3BHK Apartments</h3><p>1871 sq.ft.<br>Rs. 2.06 Cr</p></div></div>
+                <div class="floor-card"><img src="kb-integrated-assets/heritage-floorplan.webp" alt="4BHK Apartment Floor Plan"><div><h3>4BHK Apartments</h3><p>2298 sq.ft.<br>Rs. 2.53 Cr</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Explore Shri Vivek Heritage</h2>
+        <p>Request current availability, floor plans, and pricing for studio to 4BHK residences.</p>
+        <a href="index.html#contact" class="cta-btn">Request Availability</a>
+        <a href="https://wa.me/919899414811?text=I am interested in KB Reality Integrated Township / Shri Vivek Heritage. Please share availability and pricing details." class="cta-btn-outline" target="_blank"><i class="fab fa-whatsapp"></i> Whatsapp Us</a>
+    </section>
+
+    <footer><p>&copy; 2026 BRICKONN Luxury Real Estate. All Rights Reserved.</p></footer>
+    <script>
+        const imgs=[
+            'kb-integrated-assets/heritage-main.jpg',
+            'kb-integrated-assets/heritage-gallery-1.jpg',
+            'kb-integrated-assets/heritage-gallery-2.jpg',
+            'kb-integrated-assets/heritage-gallery-3.jpg',
+            'kb-integrated-assets/heritage-gallery-4.jpg'
+        ];
+        function switchImg(idx,btn){
+            document.getElementById('galleryImg').src=imgs[idx];
+            document.querySelectorAll('.gallery-nav button').forEach(function(b){b.classList.remove('active')});
+            btn.classList.add('active');
+        }
+
+        (function(){
+            const container = document.querySelector('.siteplan-container');
+            const img = document.querySelector('#sitePlanImg');
+            if (!container || !img) return;
+
+            let zoomLevel = 1;
+            let isDragging = false;
+            let startX = 0;
+            let startY = 0;
+            let translateX = 0;
+            let translateY = 0;
+
+            function updateTransform(){
+                img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${zoomLevel})`;
+            }
+
+            window.zoomSitePlan = function(amount){
+                zoomLevel = Math.max(0.5, Math.min(4, zoomLevel + amount));
+                if (zoomLevel <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform();
+            };
+
+            window.resetSitePlanZoom = function(){
+                zoomLevel = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+            };
+
+            container.addEventListener('mousedown', function(e){
+                if (e.target.closest('.zoom-controls')) return;
+                isDragging = true;
+                container.style.cursor = 'grabbing';
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                e.preventDefault();
+            });
+
+            window.addEventListener('mouseup', function(){
+                isDragging = false;
+                container.style.cursor = 'grab';
+            });
+
+            container.addEventListener('mousemove', function(e){
+                if (!isDragging) return;
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                updateTransform();
+            });
+
+            container.addEventListener('touchstart', function(e){
+                if (e.target.closest('.zoom-controls')) return;
+                isDragging = true;
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+            });
+
+            container.addEventListener('touchend', function(){
+                isDragging = false;
+            });
+
+            container.addEventListener('touchmove', function(e){
+                if (!isDragging) return;
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+            });
+        })();
+    </script>
+</body>
+</html>
