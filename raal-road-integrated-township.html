@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Raal Road Integrated Township by BRICKONN - Premium 100-acre plotted development designed by Hafeez Contractor on Raal Road, Vrindavan.">
+    <title>Raal Road Integrated Township | BRICKONN Luxury Portfolio</title>
+    <link rel="icon" type="image/png" href="/brikonlogo.png">
+    <link rel="apple-touch-icon" href="/brikonlogo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{--red:#C8102E;--cream:#f4f4f4;--text:#111;--muted:#666;--border:#e0e0e0}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#fff;color:var(--text);overflow-x:hidden}
+        .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:18px 60px;display:flex;justify-content:space-between;align-items:center}
+        .nav-back{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .2s}
+        .nav-back:hover{color:var(--red)}
+        .nav-logo-3d{perspective:800px;display:inline-block;text-decoration:none;transform-style:preserve-3d;transition:transform .5s}
+        .nav-logo-3d:hover{transform:rotateX(12deg) rotateY(-12deg) scale(1.08)}
+        .hero{padding:80px 60px 60px;max-width:1200px;margin:0 auto}
+        .hero-eyebrow{font-size:13px;color:var(--red);letter-spacing:3px;text-transform:uppercase;font-style:italic;margin-bottom:18px;font-family:'Playfair Display',serif}
+        .hero h1{font-family:'Playfair Display',serif;font-size:68px;font-weight:400;line-height:1.05;margin-bottom:20px}
+        .hero-badge{display:inline-block;border:2px solid var(--red);padding:10px 28px;font-size:13px;font-weight:800;letter-spacing:2px;color:var(--red);background:white;margin-bottom:40px;text-transform:uppercase}
+        .hero-stats{display:flex;gap:48px;border-top:1px solid var(--border);padding-top:30px;flex-wrap:wrap}
+        .hero-stat h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
+        .hero-stat p{font-size:15px;font-weight:800}
+        .gallery{padding:0 60px 80px;max-width:1200px;margin:0 auto}
+        .gallery-main{border-radius:20px;overflow:hidden;position:relative;background:#111}
+        .gallery-main img{width:100%;height:560px;object-fit:cover;display:block}
+        .gallery-nav{position:absolute;bottom:20px;right:24px;display:flex;gap:8px}
+        .gallery-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);backdrop-filter:blur(10px);color:white;font-size:13px;cursor:pointer;font-weight:700}
+        .gallery-nav button.active{background:rgba(255,255,255,.9);color:var(--text)}
+        
+        .editorial{padding:80px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:80px}
+        .editorial h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;border-left:4px solid var(--red);padding-left:24px;line-height:1.2}
+        .editorial-body p{font-size:16px;line-height:1.9;color:#444;margin-bottom:20px;text-align:justify}
+        
+        .spec-container{padding:80px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+        .panel{background:white;border:1px solid var(--border);border-radius:16px;padding:38px;box-shadow:0 20px 50px rgba(0,0,0,.05)}
+        .panel h2{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;margin-bottom:28px}
+        .spec-row{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--border);font-size:14px}
+        .spec-row:last-child{border-bottom:0}
+        .spec-row span:first-child{color:var(--muted);font-weight:600}
+        .spec-row span:last-child{text-align:right;font-weight:800}
+
+        .amenities{padding:80px 60px;background:var(--cream)}
+        .amenities-inner{max-width:1200px;margin:0 auto}
+        .amenities h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;text-align:center;margin-bottom:50px}
+        .amenity-scroll-wrapper{overflow:hidden;position:relative;padding:20px 0;margin:0 -60px}
+        .amenity-scroll-wrapper::before,.amenity-scroll-wrapper::after{content:'';position:absolute;top:0;height:100%;width:140px;z-index:2;pointer-events:none}
+        .amenity-scroll-wrapper::before{left:0;background:linear-gradient(to right,var(--cream) 0%,transparent 100%)}
+        .amenity-scroll-wrapper::after{right:0;background:linear-gradient(to left,var(--cream) 0%,transparent 100%)}
+        .amenity-grid{display:flex;gap:20px;width:max-content;animation:amenityScroll 34s linear infinite;padding:10px 60px}
+        .amenity-grid:hover{animation-play-state:paused}
+        .amenity-card{background:white;border-radius:16px;padding:34px 24px;text-align:center;border:1px solid var(--border);transition:all .3s ease;min-width:240px;flex-shrink:0}
+        .amenity-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.06);border-color:var(--red)}
+        .amenity-icon{width:52px;height:52px;border-radius:50%;border:1px solid var(--red);background:var(--red);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;overflow:hidden;padding:10px}
+        .amenity-icon img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
+        .amenity-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;line-height:1.5}
+        @keyframes amenityScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+        .location{padding:80px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr;gap:60px;align-items:start}
+        .map-container{border-radius:16px;overflow:hidden}
+        .map-container iframe{width:100%;height:480px;border:0;display:block}
+        .location-list h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;margin-bottom:30px}
+        .loc-item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;font-size:14px;color:#444}
+        .loc-item i{color:var(--red);width:16px;font-size:12px}
+
+
+
+        .cta{padding:100px 60px;text-align:center}
+        .cta h2{font-family:'Playfair Display',serif;font-size:52px;font-weight:400;margin-bottom:20px}
+        .cta p{font-size:17px;color:var(--muted);margin-bottom:40px}
+        .cta-btn{display:inline-block;background:var(--red);color:white;padding:18px 50px;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:800;transition:background .3s}
+        .cta-btn:hover{background:#a00020}
+        .cta-btn-outline{display:inline-block;border:1px solid var(--text);color:var(--text);padding:18px 50px;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:700;margin-left:16px;transition:all .3s}
+        .cta-btn-outline:hover{background:var(--text);color:white}
+        footer{background:var(--text);color:#666;text-align:center;padding:40px;font-size:13px}
+
+        @media (max-width: 992px){
+            .editorial,.spec-container,.location{grid-template-columns:1fr;gap:36px}
+            .hero h1{font-size:50px}
+        }
+        @media (max-width: 768px){
+            .nav{padding:15px 20px;flex-direction:column;gap:14px}
+            .hero,.gallery,.editorial,.spec-container,.amenities,.location,.cta{padding-left:20px;padding-right:20px}
+            .hero h1{font-size:40px}
+            .hero-stats{gap:15px;border-top:0;flex-direction:column}
+            .hero-stat{border-bottom:1px solid var(--border);padding-bottom:10px}
+            .gallery-main img{height:350px}
+            .editorial h2,.spec-container h2,.amenities h2,.cta h2{font-size:32px}
+            .amenity-scroll-wrapper{margin:0 -20px}
+            .amenity-scroll-wrapper::before,.amenity-scroll-wrapper::after{width:40px}
+            .amenity-grid{padding:10px 20px}
+            .panel{padding:26px}
+            .spec-row{flex-direction:column;gap:6px}
+            .spec-row span:last-child{text-align:left}
+            .cta-btn,.cta-btn-outline{display:block;width:100%;margin-left:0;text-align:center}
+            .cta-btn-outline{margin-top:15px}
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html#portfolio" class="nav-back"><i class="fa fa-arrow-left"></i> Back to Portfolio</a>
+        <a href="index.html" class="nav-logo-3d"><img src="brikonlogo.png" alt="BRICKONN Logo" style="height:55px;width:auto;display:block;mix-blend-mode:multiply"></a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-eyebrow">Raal Road &middot; Vrindavan</div>
+        <h1>Raal Road Integrated Township</h1>
+        <div class="hero-badge">Pre-Launch Premium Plotted Township</div>
+        <div class="hero-stats">
+            <div class="hero-stat"><h4>Status</h4><p>Pre-Launch</p></div>
+            <div class="hero-stat"><h4>Location</h4><p>Raal Road, Vrindavan</p></div>
+            <div class="hero-stat"><h4>Size</h4><p>120, 150 & 200 Sq. Yards</p></div>
+            <div class="hero-stat"><h4>Land Area</h4><p>100 Acres</p></div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-main">
+            <img id="galleryImg" src="raal-assets/raal-entrance.png" alt="Raal Road Integrated Township" style="filter: contrast(1.05) saturate(1.1) brightness(1.02);">
+            <div class="gallery-nav">
+                <button class="active" onclick="switchImg(0,this)">01</button>
+                <button onclick="switchImg(1,this)">02</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="editorial">
+        <div><h2>Experienced Architectural Vision</h2></div>
+        <div class="editorial-body">
+            <p>Raal Road Integrated Township is a premier 100-acre integrated plotted development located in one of Vrindavan’s fastest-growing residential corridors. Designed by the legendary Padma Bhushan awardee Hafeez Contractor, the township offers an experienced architectural vision that blends structured urban planning with the peaceful, spiritual character of Vrindavan.</p>
+            <p>The township features well-organized residential plots of 120, 150, and 200 Sq. Yards. It is developed with state-of-the-art infrastructure including wide internal roads, landscaped green zones, and modern security systems. Designed to cater to families seeking second homes or long-term investors, the community is a landmark plotted address in the region.</p>
+            <p>With 100% paid-up land and all essential developments underway, Raal Road Integrated Township provides an early entry advantage. Positioned strategically close to major spiritual landmarks and key highways, it offers outstanding connectivity and high appreciation potential.</p>
+        </div>
+    </section>
+
+    <section class="spec-container">
+        <div class="panel">
+            <h2>Expression of Interest</h2>
+            <div class="spec-row"><span>Plot Size 120 Sq. Yard</span><span>₹ 3 Lakhs Booking</span></div>
+            <div class="spec-row"><span>Plot Size 150 Sq. Yard</span><span>₹ 4 Lakhs Booking</span></div>
+            <div class="spec-row"><span>Plot Size 200 Sq. Yard</span><span>₹ 5 Lakhs Booking</span></div>
+        </div>
+        <div class="panel">
+            <h2>Payment Plan</h2>
+            <div class="spec-row"><span>25% Stage</span><span>Within 7 days</span></div>
+            <div class="spec-row"><span>25% Stage</span><span>Within 45 days</span></div>
+            <div class="spec-row"><span>50% Stage</span><span>At the time of registry (approx. 12-15 months)</span></div>
+        </div>
+    </section>
+
+    <section class="amenities">
+        <div class="amenities-inner">
+            <h2>Top Facilities</h2>
+            <div class="amenity-scroll-wrapper">
+                <div class="amenity-grid">
+                    <div class="amenity-card"><div class="amenity-icon"><img src="raal-assets/club2.png" alt="Premium Clubhouse"></div><div class="amenity-label">Premium Clubhouse</div></div>
+                    <div class="amenity-card"><div class="amenity-icon"><img src="raal-assets/temple2.png" alt="Temple"></div><div class="amenity-label">Temple</div></div>
+                    <div class="amenity-card"><div class="amenity-icon"><img src="raal-assets/exercise2.png" alt="Wellness Centre"></div><div class="amenity-label">Wellness Centre</div></div>
+                    <div class="amenity-card"><div class="amenity-icon"><img src="raal-assets/yoga2.png" alt="Meditation Centre"></div><div class="amenity-label">Meditation Centre</div></div>
+                    <div class="amenity-card"><div class="amenity-icon"><img src="raal-assets/cottage.png" alt="Premium Cottages"></div><div class="amenity-label">Premium Cottages</div></div>
+                    <div class="amenity-card"><div class="amenity-icon"><img src="raal-assets/playgorund.png" alt="Lush Green Parks"></div><div class="amenity-label">Lush Green Parks</div></div>
+                    <div class="amenity-card"><div class="amenity-icon"><img src="raal-assets/lake-boat.png" alt="Beautiful Water Bodies"></div><div class="amenity-label">Water Bodies</div></div>
+                    <div class="amenity-card"><div class="amenity-icon"><img src="raal-assets/community.png" alt="Community Spaces"></div><div class="amenity-label">Community Spaces</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3537.445831088748!2d77.54482089999999!3d27.548670800000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39730dd0e0bdb73d%3A0xc17c92a0c7d21781!2sKB%20REALTY%20Integrated%20Township%20Raal%20Road!5e0!3m2!1sen!2sin!4v1773292077654!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div class="location-list">
+            <h3>Location Advantage</h3>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Goverdhan & Radha Kund - 10 Minutes</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Chaardham Temple - 10 Minutes</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Chandrodaya Temple - 12 Minutes</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Prem Mandir - 14 Minutes</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> ISKCON Temple - 16 Minutes</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Banke Bihari Temple - 22 Minutes</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Mathura - 15 Minutes</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Jewar Airport - 1 Hour</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Agra - 1 Hour</div>
+            <div class="loc-item"><i class="fa fa-map-marker-alt"></i> Delhi (IGI Airport) - 2.5 Hours</div>
+        </div>
+    </section>
+
+
+    <section class="cta">
+        <h2>Build Your Heritage at Raal Road</h2>
+        <p>Request plot availability, layout maps, and a private briefing with a senior partner.</p>
+        <a href="index.html#contact" class="cta-btn">Request Availability</a>
+        <a href="https://wa.me/919897801867?text=I%20am%20interested%20in%20Raal%20Road%20Integrated%20Township.%20Please%20share%20details." class="cta-btn-outline" target="_blank"><i class="fab fa-whatsapp"></i> Whatsapp Us</a>
+    </section>
+
+    <footer><p>&copy; 2026 BRICKONN Luxury Real Estate. All Rights Reserved.</p></footer>
+    
+    <script>
+        const imgs=[
+            'raal-assets/raal-entrance.png',
+            'raal-assets/raal-layout.png'
+        ];
+        function switchImg(idx,btn){
+            document.getElementById('galleryImg').src=imgs[idx];
+            document.querySelectorAll('.gallery-nav button').forEach(function(b){b.classList.remove('active')});
+            btn.classList.add('active');
+        }
+
+        // Infinite scroll duplicate cards
+        const grid = document.querySelector('.amenity-grid');
+        if (grid) {
+            grid.innerHTML = grid.innerHTML + grid.innerHTML;
+        }
+
+
+    </script>
+</body>
+</html>

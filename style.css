@@ -96,7 +96,7 @@ header.scrolled {
 }
 
 header.scrolled .brand-logo-img {
-  height: 105px;
+  height: 150px;
 }
 
 .logo-3d-wrapper:hover .brand-logo-img {
@@ -843,7 +843,7 @@ footer li {
 
 @media (max-width: 768px) {
   .brand-logo-img { height: 80px !important; }
-  header.scrolled .brand-logo-img { height: 60px !important; }
+  header.scrolled .brand-logo-img { height: 80px !important; }
   
   .grid, .t-grid, .s-grid, .footer-grid { grid-template-columns: 1fr !important; }
   [style*="grid-template-columns: repeat(3, 1fr)"], [style*="grid-template-columns: repeat(2, 1fr)"] { grid-template-columns: 1fr !important; }
